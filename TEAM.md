@@ -1,39 +1,28 @@
-# Team · Day 27
+# Team · Day 27 · Kiểm định Camera–LiDAR
 
-## Thông tin nhóm
-
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Tên nhóm: 04n
+- Lớp / Level: K5 · L2
+- Nhánh thực hiện: A
+- Repo nhóm: [K5-L23-Day27-Nhom04n-Fusion-Audit-Student](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student)
 
 ## Thành viên
 
-Điền đầy đủ thành viên (4–5 người). Dùng cột `Bí danh` (`P1` … `P5`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
+| STT | Họ tên | MSSV | Email | Bí danh | Vai trò | Máy CVAT |
+| --: | ------ | ---- | ----- | ------- | ------- | -------- |
+| 1 | Lưu Nhật Nam | 2A202603243 | lnnam.dhkl16a2hn@sv.edu.uneti.vn | P1 | Trưởng guideline, tổng hợp ngưỡng và báo cáo nhóm | seq01 |
+| 2 | Lê Hoàng Đức | 2A202603334 | hoangduc290104@gmail.com | P2 | Chạy bộ kiểm tra, quản lý bản tổng hợp và Git | seq02 |
+| 3 | Trần Hữu Thủy | 2A202604042 | tranhuuthuy2003@gmail.com | P3 | Trưởng nhật ký, điều phối giờ và ghép slide | seq03 |
+| 4 | Nguyễn Mạnh Quang | 2A202603241 | quangkebg123@gmail.com | P4 | Trưởng QC, đối chiếu số liệu và chốt quyết định | seq04 |
 
-| STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
-| --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | ...    | ...  | ...   | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | ...    | ...  | ...   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | ...    | ...  | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
-|   4 | ...    | ...  | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
+Thủy là người duy nhất ghi audit_log.csv. Nam và Thủy kiểm chéo, Đức và Quang kiểm chéo. Mỗi sequence chỉ tạo task trên một máy.
 
-*(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
+## T1 · Ba nhân chứng tại frame 0, sequence 01
 
-Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
+- Xe đỗ: track 4, tốc độ trung vị 0,36 m/s. Có 372 điểm trong hộp sau lọc nền. Sai lệch tâm chiếu so với detection 2D ở cam01, cam03, cam05 lần lượt là 1,57 / 1,27 / 2,94 px.
+- Xe chạy: track 8, tốc độ trung vị 10,74 m/s. Có 376 điểm trong hộp sau lọc nền. Sai lệch theo cùng thứ tự camera là 0,34 / 1,19 / 0,87 px.
+- Quan sát của Lưu Nhật Nam (P1) trên CVAT local, task 86, job 88: tại frame 0, cuboid, điểm LiDAR và ảnh của cả hai xe đều khớp trên cam01, cam03 và cam05. Chưa thấy nguồn nào bất đồng ở hai xe trong frame này. Cả 6 độ lệch đo được đều dưới 3 px.
+- Lượt làm quen frame 0 của sequence 01 được miễn quỹ theo hướng dẫn T1.
 
-## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
+## Hồ sơ cá nhân
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
-
-## Cá nhân
-
-Mỗi thành viên tạo một báo cáo riêng trong `report/team/` theo dạng:
-
-```text
-report/team/MSSV_HoTen.md
-```
-
-Ví dụ: `report/team/2A20260001_NguyenVanAn.md`.
+Mỗi người lưu báo cáo và 3 câu Exit ticket trong `report/team/<MSSV>_<HoTen>.md`.

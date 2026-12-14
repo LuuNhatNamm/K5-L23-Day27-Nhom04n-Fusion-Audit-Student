@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 27 · Kiểm định Camera–LiDAR | Nhóm 04n</title>
+<style>
+:root{--ink:#122d47;--muted:#496276;--blue:#075ad3;--line:#d7e1eb;--paper:#f5f8fc;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box;min-inline-size:0}
+html{scroll-padding-top:5rem}
+body{margin:0;background:var(--paper);font:1rem/1.6 "Segoe UI",Arial,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:.2em}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #dc6615;outline-offset:4px}
+.wrap{inline-size:min(72rem,92%);margin-inline:auto}
+header{position:sticky;inset-block-start:0;z-index:4;background:white;border-block-end:1px solid var(--line)}
+.row,nav,.brand,.meta,.head,.print,.cardtop,.meter,.cmd{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.row,.head,.cardtop,.cmd{justify-content:space-between}
+.row{padding-block:.8rem}
+.brand{font-weight:800;letter-spacing:-.03em;font-size:1.12rem}
+.brand svg{inline-size:2.1rem}
+.brand span{font-weight:500;color:var(--muted);border-inline-start:1px solid var(--line);padding-inline-start:.8rem}
+nav{gap:clamp(.9rem,2.7vw,2rem)}
+nav a,.brand{text-decoration:none;color:var(--ink)}
+nav a{font-size:.95rem;font-weight:600;padding-block:.4rem}
+nav a:hover,nav a[aria-current]{color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.5rem}
+.print,.plain{padding:.45rem .9rem;border:1px solid #bdcddd;background:white;border-radius:.55rem;font-size:.9rem;font-weight:600;gap:.55rem}
+.print:hover,.plain:hover{background:#edf5ff}
+.hero{background:#0a2340;color:white;position:relative;isolation:isolate}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;align-items:center}
+.intro{padding-block:2.7rem}
+.eyebrow,.tag,.seq,.phase,.cmd,.small{font:700 .8rem/1.5 var(--mono);letter-spacing:.06em}
+.eyebrow{color:#70e9d1;display:flex;align-items:center;gap:.7rem}
+.eyebrow:before{content:'';inline-size:2.1rem;block-size:2px;background:currentColor}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:clamp(2.45rem,1.5rem + 2.7vw,3.65rem);line-height:1.12;letter-spacing:-.044em;margin-block:.85rem 1rem}
+h1 span{color:#8bcaff}
+.intro p{color:#d3e3f4;max-inline-size:33rem;font-size:1.05rem}
+.meta{gap:.6rem 1.3rem;margin-block-start:1.25rem;color:#dfefff;font-size:.94rem}
+.meta b{color:#fff;font-size:1.1rem}
+.meta span+span{border-inline-start:1px solid #49617b;padding-inline-start:1.25rem}
+.scene{display:block;inline-size:100%;height:auto}
+section{margin-block:2.3rem}
+h2{font-size:clamp(1.55rem,1.25rem + 1vw,2rem);letter-spacing:-.035em;line-height:1.25}
+h3{font-size:1.2rem;line-height:1.35;letter-spacing:-.015em}
+h4{font-size:1.04rem;margin-block:1.35rem .4rem}
+.sub,.fine{color:var(--muted)}
+#saveNote{margin-block-start:.7rem}
+.sub{margin-block:.45rem 1.15rem}
+.fine{font-size:.92rem}
+.cards,.cols,.thirds,.steps{display:grid;gap:1rem}
+.cards{grid-template-columns:repeat(4,1fr)}
+.cols{grid-template-columns:repeat(2,1fr)}
+.thirds{grid-template-columns:repeat(3,1fr)}
+.person,.box,details,.sheet{background:white;border:1px solid var(--line);border-radius:.9rem}
+.person{display:flex;flex-direction:column;padding:1.1rem;text-decoration:none;color:var(--ink);box-shadow:0 3px 8px #14365b06}
+[data-p="1"]{--c:#095ac4;--bg:#e4efff}
+[data-p="2"]{--c:#007460;--bg:#daf7ef}
+[data-p="3"]{--c:#7041b7;--bg:#f0e9ff}
+[data-p="4"]{--c:#a2460a;--bg:#fff0df}
+.person:hover,.person[aria-expanded=true]{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.tag,.seq,.cta{color:var(--c)}
+.tag{background:var(--bg);border-radius:.55rem;padding:.42rem .6rem;font-size:.94rem}
+.seq{font-size:.85rem}
+.person strong{font-size:1.18rem;margin-block-start:.8rem;letter-spacing:-.025em}
+.id{font: .89rem/1.4 var(--mono);color:var(--muted)}
+.role{font-size:.95rem;margin-block:.7rem 1rem}
+.cta{border-block-start:1px solid #e7edf3;padding-block-start:.7rem;margin-block-start:auto;display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:.92rem}
+.cta b{font-size:1.15rem;line-height:1}
+.sheet,.box{padding:clamp(1rem,2.4vw,1.7rem)}
+.sheet{margin-block-start:1rem;border-block-start:4px solid var(--c)}
+.sheet h3{color:var(--c)}
+.sheet .head{margin-block-end:1rem}
+.meter{color:var(--c);font-weight:600;font-size:.9rem}
+progress{accent-color:var(--c);width:6rem}
+label.task{display:flex;gap:.8rem;padding-block:.7rem;border-block-start:1px solid #e3ebf1;cursor:pointer}
+input[type=checkbox]{flex:none;inline-size:1.15rem;block-size:1.15rem;accent-color:var(--c,var(--blue));margin:.2rem 0}
+input:checked+span{color:#45695e}
+.task b{color:var(--c,var(--blue));margin-inline-end:.45rem}
+.note,.warn{padding:.9rem 1.1rem;border-inline-start:4px solid #4685de;background:#ebf4ff;border-radius:.25rem .6rem .6rem .25rem;margin-block:1rem}
+.warn{background:#fff4df;border-color:#e69727;color:#693800}
+.steps{grid-template-columns:repeat(6,1fr);gap:.55rem;margin-block:1rem}
+.steps a{background:white;border:1px solid var(--line);border-block-start:4px solid #568ce1;border-radius:.45rem;padding:.7rem .85rem;text-decoration:none;color:var(--ink);font-size:.95rem;font-weight:650}
+.steps a.critical{border-block-start-color:#ef8228}
+.steps a:hover{background:#e9f3ff}
+.steps span{display:block;font:700 .88rem/1.6 var(--mono);color:var(--blue)}
+.critical span{color:#a0450d}
+details{margin-block:.72rem}
+summary{padding:1.05rem clamp(1rem,2vw,1.55rem);cursor:pointer;list-style:none;font-size:1.12rem;font-weight:700;display:flex;align-items:center;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:1.5rem var(--mono);color:var(--blue);margin-inline-start:auto}
+details[open]>summary:after{content:'−'}
+details[open]>summary{border-block-end:1px solid var(--line)}
+.phase{background:#edf4ff;color:#1359b2;padding:.4rem .6rem;border-radius:.4rem;flex:none;letter-spacing:0}
+.body{padding:1.3rem clamp(1rem,2.5vw,2rem);max-inline-size:65rem}
+.body>*+*,.box>*+*,.sheet p{margin-block-start:.85rem}
+ul,ol{margin-block:.6rem;padding-inline-start:1.35rem}
+li+li{margin-block-start:.4rem}
+li::marker{font-weight:700;color:var(--blue)}
+code,.path{font: .92em/1.45 var(--mono);background:#eaf0f6;color:#153f62;border-radius:.27rem;padding:.09em .25em}
+.snip{background:#102b45;color:#eef7ff;border-radius:.68rem;margin-block:.9rem}
+.cmd{padding:.5rem 1rem;border-block-end:1px solid #314961;color:#b7d4ed;letter-spacing:0}
+.cmd button{background:#1f4365;border:1px solid #52708d;color:white;border-radius:.4rem;padding:.36rem .75rem;font:600 .86rem "Segoe UI",Arial,sans-serif}
+.cmd button:hover{background:#315c84}
+pre{font:.92rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;margin:0}
+select{border:1px solid #adbdce;border-radius:.4rem;background:white;padding:.45rem}
+.rules{display:grid;grid-template-columns:minmax(9rem,1fr) 3fr;margin:0}
+.rules dt,.rules dd{margin:0;padding:.68rem 0;border-block-end:1px solid var(--line)}
+.rules dt{font-weight:700;color:#0c579e}
+.rules dd{padding-inline-start:1rem}
+footer{padding:1.55rem 0 2.6rem;border-block-start:1px solid var(--line);color:var(--muted);font-size:.92rem}
+footer a{display:inline-block;margin:.45rem 1rem .25rem 0}
+[hidden]{display:none!important}
+@media(max-width:62rem){
+.cards{grid-template-columns:repeat(2,1fr)}
+.steps{grid-template-columns:repeat(3,1fr)}
+.hero .wrap{grid-template-columns:1.2fr 1fr}
+.meta{gap:.55rem}
+.meta span+span{padding-inline-start:.55rem}
+nav{gap:1rem}
+.brand span{display:none}
+}
+@media(max-width:47rem){
+header{position:static}
+html{scroll-padding-top:1rem}
+nav{order:1;inline-size:100%;justify-content:space-between;gap:.25rem}
+nav a{font-size:.86rem}
+.row{gap:.35rem}
+.hero .wrap,.cols,.thirds{grid-template-columns:1fr}
+.intro{padding-block:1.75rem 0}
+.scene{max-inline-size:25rem;margin-inline:auto}
+section{margin-block:1.65rem}
+.cards{gap:.65rem}
+.person{padding:.8rem}
+.person strong{font-size:1rem;line-height:1.35}
+.id,.seq,.tag{font-size:.79rem}
+.role,.cta,.meta{font-size:.86rem}
+.steps{grid-template-columns:repeat(2,1fr)}
+.rules{grid-template-columns:1fr}
+.rules dt{border:0;padding-block-end:0}
+.rules dd{padding-inline-start:0}
+summary{font-size:1rem;gap:.7rem}
+}
+@media(max-width:23rem){.cards{grid-template-columns:1fr}.meta span+span{border:0;padding:0}}
+@page{margin:14mm}
+@media print{
+body{background:white;font-size:10pt;color:black}
+header,footer,.scene,.steps,.cta,.print,.meter,.plain,.cmd button,.noPrint{display:none!important}
+.wrap,.hero .wrap{display:block;inline-size:100%}
+.hero,.hero *,.snip,.cmd{background:white!important;color:black!important}
+.intro,section,.body,.sheet,.box{margin-block:.7rem;padding:.6rem}
+h1{font-size:22pt}h2{font-size:16pt}
+.cards{grid-template-columns:repeat(2,1fr)}
+.sheet[hidden]{display:block!important}
+details{border:none}
+summary{padding:.55rem 0}summary:after{display:none}
+summary,h2,h3,h4{break-after:avoid}
+.sheet,.person,.snip,.task,li,.note,.warn{break-inside:avoid}
+.snip{border:1px solid #999}pre{font-size:9pt;padding:.6rem}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap row">
+<a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#075ad3"/><path fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round" d="m18 5 11 6v13l-11 7-11-7V11zM7 11l11 7 11-7M18 18v13"/><path d="m13 9 10 6" stroke="#76f9de" stroke-width="2"/></svg>LAB 27 <span>Nhóm 04n</span></a>
+<nav aria-label="Mục lục"><a href="#team">Phân công</a><a href="#lab">Quy trình</a><a href="#rules">Tra lỗi</a><a href="#submit">Nộp bài</a></nav>
+<button class="print" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 13h12v8H6zM17 11h2"/></svg>In hướng dẫn</button>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="intro"><div class="eyebrow">SỔ TAY THỰC HÀNH &nbsp; / &nbsp; 04N</div>
+<h1>Kiểm định hợp nhất<br><span>Camera–LiDAR</span></h1>
+<p>Đối chiếu ảnh, điểm LiDAR và cuboid để xác định lỗi ở đâu, bắt đầu từ frame nào và phần dữ liệu nào có thể bàn giao.</p>
+<div class="meta"><span><b>180</b> phút</span><span><b>5</b> sequence</span><span><b>30</b> lượt mở ảnh</span></div></div>
+
+<svg class="scene" viewBox="0 0 520 335" role="img" aria-label="Minh họa một ô tô giữa các điểm LiDAR, nằm trong hộp 3D màu xanh ngọc">
+<defs>
+<radialGradient id="fade"><stop offset=".42" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="edges"><ellipse cx="260" cy="168" rx="260" ry="167" fill="url(#fade)"/></mask>
+<linearGradient id="side" x2="0" y2="1"><stop stop-color="#609cdd"/><stop offset="1" stop-color="#153e76"/></linearGradient>
+<g id="wheel" transform="skewY(-21)"><ellipse cy="0" rx="17" ry="22" fill="#071a32" stroke="#5c8fc8"/><ellipse rx="10" ry="15" fill="#29517c" stroke="#9dcffa"/><ellipse rx="4" ry="6" fill="#96c8f8"/></g>
+<pattern id="points" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#a8fff1"/></pattern>
+</defs>
+<g mask="url(#edges)"><path d="M-750 0l850 340 M60 0l-850 340 M-694 0l850 340 M116 0l-850 340 M-638 0l850 340 M172 0l-850 340 M-582 0l850 340 M228 0l-850 340 M-526 0l850 340 M284 0l-850 340 M-470 0l850 340 M340 0l-850 340 M-414 0l850 340 M396 0l-850 340 M-358 0l850 340 M452 0l-850 340 M-302 0l850 340 M508 0l-850 340 M-246 0l850 340 M564 0l-850 340 M-190 0l850 340 M620 0l-850 340 M-134 0l850 340 M676 0l-850 340 M-78 0l850 340 M732 0l-850 340 M-22 0l850 340 M788 0l-850 340 M34 0l850 340 M844 0l-850 340 M90 0l850 340 M900 0l-850 340 M146 0l850 340 M956 0l-850 340 M202 0l850 340 M1012 0l-850 340 M258 0l850 340 M1068 0l-850 340 M314 0l850 340 M1124 0l-850 340 M370 0l850 340 M1180 0l-850 340 M426 0l850 340 M1236 0l-850 340 M482 0l850 340 M1292 0l-850 340 M538 0l850 340 M1348 0l-850 340 M594 0l850 340 M1404 0l-850 340 " fill="none" stroke="#315377" stroke-width=".8"/><path d="M4 235 506 40 M18 327 520 132" stroke="#508dc5" stroke-width="3" stroke-dasharray="48 26"/><path d="M30 200h1M101 175h1M225 190h1M295 122h1M327 183h1M437 214h1M478 192h1M244 102h1M377 171h1M351 228h1M195 113h1M234 208h1M101 171h1M361 275h1M185 214h1M45 226h1M282 138h1M79 196h1M262 185h1M197 162h1M47 248h1M340 134h1M223 204h1M114 154h1M278 82h1M132 222h1M332 263h1M341 211h1M296 121h1M224 105h1M202 274h1M365 274h1M311 172h1M98 232h1M66 164h1M327 141h1M465 77h1M129 227h1M289 160h1M36 155h1M364 205h1M248 79h1M306 172h1M329 185h1M108 183h1M319 83h1M128 125h1M240 181h1M368 200h1M469 229h1M104 137h1M246 235h1M419 226h1M65 230h1M299 245h1M382 250h1M189 123h1M212 212h1M424 107h1M120 196h1M167 270h1M142 187h1M201 205h1M71 237h1M219 249h1M62 246h1M90 151h1M105 274h1M290 210h1M358 250h1M114 214h1M243 255h1M262 77h1M287 223h1M305 147h1M146 250h1M211 270h1M403 217h1M109 230h1M232 113h1M163 128h1M57 215h1M134 190h1M278 121h1M75 281h1M235 124h1M234 195h1M95 156h1M336 142h1M400 233h1M66 219h1M363 239h1M285 265h1M124 277h1M349 107h1M424 120h1M360 191h1M51 193h1M88 259h1M326 166h1M451 118h1M41 282h1M235 94h1M165 177h1M400 217h1M473 86h1M368 178h1M305 197h1M443 154h1M258 109h1M237 211h1M268 228h1M350 120h1M408 199h1M101 247h1M31 237h1M397 250h1M463 87h1M241 182h1M83 236h1M53 162h1M394 77h1M424 124h1M84 214h1M287 130h1M69 194h1M331 159h1M226 267h1M229 242h1M223 241h1M196 210h1M456 88h1M426 196h1M338 269h1M399 168h1M433 79h1M341 204h1M363 139h1M205 223h1M477 186h1M48 150h1M263 113h1M307 277h1M314 206h1M243 202h1M368 132h1M180 118h1M36 279h1M443 94h1M275 108h1M271 93h1M37 270h1M421 74h1M238 245h1M35 202h1M329 130h1M322 202h1M361 201h1M332 257h1M263 257h1M202 238h1M253 139h1M113 249h1M101 180h1M417 171h1M340 252h1M426 223h1M233 232h1M102 233h1M80 237h1M175 170h1M283 105h1M68 208h1M337 195h1M43 208h1M100 220h1M406 217h1M342 258h1M198 275h1M297 278h1M382 111h1M356 110h1M298 99h1M256 104h1M283 230h1M57 272h1M296 104h1M299 272h1M54 230h1M321 248h1M190 114h1M191 209h1M84 264h1M193 279h1M188 189h1M415 184h1M140 196h1M259 136h1M164 269h1M230 251h1M369 185h1M103 255h1M113 128h1M254 220h1M52 233h1M140 211h1M405 112h1M61 208h1M332 97h1M174 213h1M245 142h1M185 144h1M356 139h1M178 220h1M142 267h1M137 262h1M188 235h1M175 144h1M279 128h1M476 181h1M117 199h1M225 202h1M220 218h1M387 216h1M226 264h1M322 147h1M211 131h1M124 164h1M203 120h1M175 189h1M59 236h1M248 106h1M328 241h1M276 179h1M401 83h1M141 272h1M441 192h1M480 86h1M421 123h1M222 183h1M47 208h1M180 238h1M252 123h1M326 151h1M187 117h1M159 264h1M279 98h1M116 283h1M258 264h1M403 94h1M450 178h1M64 194h1M456 204h1M321 279h1M406 131h1M420 145h1M232 178h1M136 139h1M472 113h1M454 108h1M226 170h1M63 196h1M70 142h1M366 248h1M401 217h1M222 184h1M269 245h1M310 74h1M461 146h1M480 91h1M422 207h1M475 189h1M361 124h1M329 77h1M473 126h1M408 131h1M367 237h1M126 267h1M233 210h1M74 209h1M55 191h1M421 162h1M452 217h1M77 267h1M404 238h1M145 268h1M478 219h1M293 233h1M95 226h1M475 119h1M47 213h1M205 139h1M376 97h1M213 191h1M433 247h1M461 133h1M297 202h1M153 149h1M237 184h1M237 258h1M368 187h1M40 255h1M479 114h1M122 167h1M186 226h1M252 112h1M113 203h1M367 272h1M256 244h1M250 213h1M189 191h1M188 141h1M75 218h1M193 184h1M211 132h1M449 134h1M339 138h1M350 104h1M56 250h1M222 238h1M190 100h1M82 263h1M399 233h1M409 210h1M126 262h1M107 238h1M260 275h1M72 188h1M259 155h1M234 185h1M85 239h1M126 172h1M385 135h1M317 99h1M435 123h1M243 250h1M214 130h1M198 202h1M328 143h1M340 136h1M336 249h1M141 175h1M110 141h1M408 109h1M135 191h1M370 163h1M61 148h1M196 167h1M85 181h1M144 190h1M449 114h1M430 201h1M237 256h1M357 152h1M273 124h1M435 226h1M180 169h1M168 150h1M210 141h1M437 173h1M439 215h1M44 255h1M212 139h1M410 170h1M233 143h1M370 79h1M92 232h1M300 258h1M440 244h1M188 254h1M446 213h1M462 158h1M443 141h1M346 79h1M323 114h1M276 97h1M225 158h1M315 195h1M156 216h1M196 278h1M265 276h1M213 120h1M428 222h1M95 133h1M139 253h1M280 165h1M258 153h1M110 203h1M409 79h1M456 89h1M181 158h1M284 178h1M241 268h1M456 127h1M324 156h1M381 143h1M346 251h1M159 156h1M310 217h1M243 179h1M312 91h1M284 207h1M285 249h1M225 90h1M340 153h1M150 118h1M320 112h1M188 188h1M450 110h1M175 271h1" stroke="#61c9ff" stroke-linecap="round" stroke-width="1.9" opacity=".85"/></g>
+<g fill="none" stroke="#52ecd5" stroke-width="1.5">
+<path d="M73 221 307 130 433 180 M307 130V41" stroke-dasharray="5 5" opacity=".7"/>
+<path d="M73 132 307 41 433 91 199 182Z" fill="#0f606f" fill-opacity=".14"/>
+</g>
+<path d="M69 217 300 128 433 182 208 282Z" fill="#031529" opacity=".65"/>
+<g stroke-linejoin="round" stroke="#99c9fc" stroke-width="1.1">
+<path fill="#568ac7" d="M92 184 164 153 214 100 293 74 359 98 410 132 411 170 194 256 94 216Z"/>
+<path fill="url(#side)" d="M194 221 260 191 317 136 359 98 410 132 411 170 194 256Z"/>
+<path fill="#80b6ea" d="M92 184 164 153 260 191 194 221Z"/>
+<path fill="#142f56" d="M164 153 214 100 308 136 260 191Z"/>
+<path fill="#abcffa" d="M214 100 283 76 365 107 308 136Z"/>
+<path fill="#102c50" d="M273 186 315 139 364 115 395 140Z"/>
+<path d="m334 130 6 31m-10 4 1 32m-54-11 1 34M98 185l3 11 25 8 7-7m19 7 11 14 24 6 5-6" fill="none"/>
+<path fill="#254d7d" d="M92 184 194 221 194 256 94 216Z"/>
+<path fill="#081f38" d="m116 199 49 18 -6 13 -40-15z"/>
+<path stroke="#ccffff" stroke-width="5" d="m97 192 15 5m59 22 19 6"/>
+<path stroke="#5baff4" stroke-width="2" d="m101 211 87 33m99-50 11-4m51-21 11-4"/>
+<path d="M99 184 164 153 214 100 283 76 365 107 410 132 411 170 194 256 94 216Z" fill="url(#points)" stroke="none" opacity=".65"/>
+</g>
+<use href="#wheel" x="239" y="236"/><use href="#wheel" x="376" y="182"/>
+<path fill="none" stroke="#54f5d2" stroke-width="2" d="M73 132 199 182 433 91V180L199 271 73 221ZM199 182V271"/>
+<path fill="none" stroke="#9effea" stroke-width="5" stroke-dasharray="1 140" stroke-linecap="round" d="M73 132 199 182M199 182v89M199 271h1M433 180h1M433 91h1M307 41h1M73 221h1"/>
+<g font-family="Consolas,monospace" font-size="13" letter-spacing="1">
+<path stroke="#6edbff" fill="none" d="M224 120 162 54H65"/><circle cx="224" cy="120" r="3" fill="#95ddff"/><text x="65" y="46" fill="#a7e4ff">LiDAR</text>
+<path stroke="#54f5d2" fill="none" d="M344 215 388 259H473"/><circle cx="344" cy="215" r="3" fill="#54f5d2"/><text x="392" y="250" fill="#70f6d1">CUBOID 3D</text>
+</g></svg></div></div><div class="wrap">
+<section id="team">
+<div class="head"><h2>Phân công nhóm 04n</h2><a href="#setup">Chuẩn bị máy ↓</a></div>
+<p class="sub">Chọn tên để xem từng việc theo giờ. Mỗi người phụ trách một sequence, kiểm chéo một bạn và tự nộp LMS.</p>
+<div class="cards"><a class="person" href="#p1" data-p="1" aria-controls="p1"><span class="cardtop"><span class="tag">P1</span><span class="seq">SEQ 01</span></span><strong>Lưu Nhật Nam</strong><span class="id">2A202603243</span><span class="role">Ngưỡng & báo cáo nhóm</span><span class="cta">Việc của Nam <b aria-hidden="true">→</b></span></a><a class="person" href="#p2" data-p="2" aria-controls="p2"><span class="cardtop"><span class="tag">P2</span><span class="seq">SEQ 02</span></span><strong>Lê Hoàng Đức</strong><span class="id">2A202603334</span><span class="role">Chạy lệnh & quản lý Git</span><span class="cta">Việc của Đức <b aria-hidden="true">→</b></span></a><a class="person" href="#p3" data-p="3" aria-controls="p3"><span class="cardtop"><span class="tag">P3</span><span class="seq">SEQ 03</span></span><strong>Trần Hữu Thủy</strong><span class="id">2A202604042</span><span class="role">Nhật ký & điều phối</span><span class="cta">Việc của Thủy <b aria-hidden="true">→</b></span></a><a class="person" href="#p4" data-p="4" aria-controls="p4"><span class="cardtop"><span class="tag">P4</span><span class="seq">SEQ 04</span></span><strong>Nguyễn Mạnh Quang</strong><span class="id">2A202603241</span><span class="role">QC 6 & quyết định bàn giao</span><span class="cta">Việc của Quang <b aria-hidden="true">→</b></span></a></div>
+<article class="sheet" id="p1" data-p="1" tabindex="-1">
+<div class="head"><h3>P1 · Lưu Nhật Nam &nbsp; / &nbsp; seq01</h3><div class="meter" hidden><progress max="8" value="0" aria-label="Số việc đã đánh dấu"></progress><output>0/8</output></div></div>
+<label class="task"><input type="checkbox" id="p1t0"><span><b>T1 · 0–15′</b>Thu email, lớp và vai trò. Mở seq01 cùng cả nhóm, ghi hai track ở frame 0 và điểm bất đồng vào TEAM.md. Chốt nhánh khi đủ thông tin.</span></label>
+<label class="task"><input type="checkbox" id="p1t1"><span><b>T2 · 15–40′</b>Đọc seq01, nhận số liệu 02–04. So phân bố trên cả bốn bảng, chọn ngưỡng, ghi lý do và chuyển thresholds.yaml cho Đức trước phút 40.</span></label>
+<label class="task"><input type="checkbox" id="p1t2"><span><b>T3 · 40–80′</b>Xem cờ seq01 theo lượt Thủy duyệt. Tổng hợp số px xe đỗ và xe chạy, ghi phần phân biệt lỗi và các lần chỉnh ngưỡng vào bản nháp check_report.md cho Đức ghép.</span></label>
+<label class="task"><input type="checkbox" id="p1t3"><span><b>T4 · 80–95′</b>Đối chiếu ngưỡng với tag cùng Đức. Kiểm chéo số lượt và nhận định seq03 của Thủy. Điền sẵn phần 1–2 của group_report.md.</span></label>
+<label class="task"><input type="checkbox" id="p1t4"><span><b>T5 · 95–135′</b>Gửi Quang 3 dòng QC nháp cho 05 trước phút 110. Ghép kết quả 05 từ Đức, tổng lượt từ Thủy và quyết định của Quang vào group_report.md. Gửi slide 1 cho Thủy trước phút 115, giao báo cáo nhóm cho Đức trước phút 125.</span></label>
+<label class="task"><input type="checkbox" id="p1t5"><span><b>Cá nhân</b>Trước phút 120, gửi báo cáo riêng cho Đức. Đối chiếu tên tệp dưới đây với MSSV trong TEAM.md.</span></label>
+<label class="task"><input type="checkbox" id="p1t6"><span><b>T6 · 135–180′</b>Trình bày slide 1 trong 75 giây. Nêu một ngưỡng, số track làm căn cứ và hệ quả nếu đặt quá lỏng.</span></label>
+<label class="task"><input type="checkbox" id="p1t7"><span><b>LMS</b>Tự mở fork công khai, kiểm tra tệp của mình và nộp URL bằng tài khoản LMS cá nhân. Báo nhóm khi đã nộp.</span></label>
+<div class="snip"><div class="cmd"><span>Tạo bản cá nhân nếu chưa có</span></div><pre>$file = "report/team/2A202603243_LuuNhatNam.md"
+if (!(Test-Path $file)) { Copy-Item report/team/MSSV_HoTen.md $file }</pre></div>
+<div class="head"><a href="#setup">Chuẩn bị máy cho seq01 ↓</a><a href="#personal">Viết báo cáo cá nhân ↓</a><a href="#team">Chọn lại ↑</a></div>
+</article><article class="sheet" id="p2" data-p="2" tabindex="-1">
+<div class="head"><h3>P2 · Lê Hoàng Đức &nbsp; / &nbsp; seq02</h3><div class="meter" hidden><progress max="8" value="0" aria-label="Số việc đã đánh dấu"></progress><output>0/8</output></div></div>
+<label class="task"><input type="checkbox" id="p2t0"><span><b>T1 · 0–15′</b>Kiểm tra fork, quyền đẩy và nhánh chung. Nạp seq02, nhận TEAM.md của Nam trên máy tổng hợp và kiểm mốc team.</span></label>
+<label class="task"><input type="checkbox" id="p2t1"><span><b>T2 · 15–40′</b>Tạo 4 bảng health trên máy tổng hợp. Chia bảng cho chủ sequence đọc, tự phân tích seq02. Nhận YAML từ Nam, kiểm mốc thresholds.</span></label>
+<label class="task"><input type="checkbox" id="p2t2"><span><b>T3 · 40–80′</b>Chạy bộ luật, chuyển danh sách cờ cho nhóm. Kiểm seq02, cập nhật checked/correct từ phản hồi. Ghép bảng đếm của Quang với phần giải thích của Nam, nhận log từ Thủy và đẩy tag đúng phút 80.</span></label>
+<label class="task"><input type="checkbox" id="p2t3"><span><b>T4 · 80–95′</b>Chỉ mình Đức chạy seq05 một lần sau tag. Giữ kết quả gốc, báo số cờ và phạm vi cho cả nhóm. Nếu cần xem CVAT, nạp 05 trên máy Đức. Soát bằng chứng seq04 của Quang.</span></label>
+<label class="task"><input type="checkbox" id="p2t4"><span><b>T5 · 95–135′</b>Gửi tóm tắt 05 và slide 4 trước phút 115. Thu đúng các tệp, kiểm labkit trên máy tổng hợp, commit và đẩy bản cuối trước khi hết phút 135.</span></label>
+<label class="task"><input type="checkbox" id="p2t5"><span><b>Cá nhân</b>Trước phút 120, gửi báo cáo riêng cho Đức. Đối chiếu tên tệp dưới đây với MSSV trong TEAM.md.</span></label>
+<label class="task"><input type="checkbox" id="p2t6"><span><b>T6 · 135–180′</b>Trình bày slide 4 trong 75 giây. Chỉ ra commit khóa, lệnh đã chạy, số cờ 05 và giới hạn xác nhận.</span></label>
+<label class="task"><input type="checkbox" id="p2t7"><span><b>LMS</b>Tự mở fork công khai, kiểm tra tệp của mình và nộp URL bằng tài khoản LMS cá nhân. Báo nhóm khi đã nộp.</span></label>
+<div class="snip"><div class="cmd"><span>Tạo bản cá nhân nếu chưa có</span></div><pre>$file = "report/team/2A202603334_LeHoangDuc.md"
+if (!(Test-Path $file)) { Copy-Item report/team/MSSV_HoTen.md $file }</pre></div>
+<div class="head"><a href="#setup">Chuẩn bị máy cho seq02 ↓</a><a href="#personal">Viết báo cáo cá nhân ↓</a><a href="#team">Chọn lại ↑</a></div>
+</article><article class="sheet" id="p3" data-p="3" tabindex="-1">
+<div class="head"><h3>P3 · Trần Hữu Thủy &nbsp; / &nbsp; seq03</h3><div class="meter" hidden><progress max="8" value="0" aria-label="Số việc đã đánh dấu"></progress><output>0/8</output></div></div>
+<label class="task"><input type="checkbox" id="p3t0"><span><b>T1 · 0–15′</b>Nạp seq03. Mở đồng hồ, nhắc mốc 15, 40, 75, 80, 95, 120, 130 và 135. Chuẩn bị một bản audit_log.csv duy nhất.</span></label>
+<label class="task"><input type="checkbox" id="p3t1"><span><b>T2 · 15–40′</b>Phân tích seq03. Chia lượt dự kiến, tạo khung 5 slide với các vị trí dành cho số liệu và đường dẫn bằng chứng.</span></label>
+<label class="task"><input type="checkbox" id="p3t2"><span><b>T3 · 40–80′</b>Duyệt yêu cầu trước khi mở ảnh. Ghi log cho cả nhóm, gồm cả lượt mình xem seq03. Đếm theo track và sequence. Gửi log tại phút 75 và mọi cập nhật cho Đức trước khi khóa.</span></label>
+<label class="task"><input type="checkbox" id="p3t3"><span><b>T4 · 80–95′</b>Thông báo quỹ còn lại, ghi tiếp các lượt 05 vào cùng log. Soát bằng chứng seq01 của Nam. Chuẩn bị cặp cờ đúng và sai cho slide 2.</span></label>
+<label class="task"><input type="checkbox" id="p3t4"><span><b>T5 · 95–135′</b>Chốt tổng lượt cho Nam, gửi log cuối cho Đức. Nhận slide 1, 3, 4, 5 đã soạn, ghép với slide 2 của mình và xuất present.pdf trước phút 125.</span></label>
+<label class="task"><input type="checkbox" id="p3t5"><span><b>Cá nhân</b>Trước phút 120, gửi báo cáo riêng cho Đức. Đối chiếu tên tệp dưới đây với MSSV trong TEAM.md.</span></label>
+<label class="task"><input type="checkbox" id="p3t6"><span><b>T6 · 135–180′</b>Trình bày slide 2 trong 90 giây. Nêu lý do mở ảnh, kết quả và phân số đúng/đã xem. Giữ tổng thời gian nhóm.</span></label>
+<label class="task"><input type="checkbox" id="p3t7"><span><b>LMS</b>Tự mở fork công khai, kiểm tra tệp của mình và nộp URL bằng tài khoản LMS cá nhân. Báo nhóm khi đã nộp.</span></label>
+<div class="snip"><div class="cmd"><span>Tạo bản cá nhân nếu chưa có</span></div><pre>$file = "report/team/2A202604042_TranHuuThuy.md"
+if (!(Test-Path $file)) { Copy-Item report/team/MSSV_HoTen.md $file }</pre></div>
+<div class="head"><a href="#setup">Chuẩn bị máy cho seq03 ↓</a><a href="#personal">Viết báo cáo cá nhân ↓</a><a href="#team">Chọn lại ↑</a></div>
+</article><article class="sheet" id="p4" data-p="4" tabindex="-1">
+<div class="head"><h3>P4 · Nguyễn Mạnh Quang &nbsp; / &nbsp; seq04</h3><div class="meter" hidden><progress max="8" value="0" aria-label="Số việc đã đánh dấu"></progress><output>0/8</output></div></div>
+<label class="task"><input type="checkbox" id="p4t0"><span><b>T1 · 0–15′</b>Nạp seq04. Kiểm tra cả nhóm dùng cùng tên camera, mã sequence và thuộc tính track_id. Chuẩn bị khung QC 5 × 3.</span></label>
+<label class="task"><input type="checkbox" id="p4t1"><span><b>T2 · 15–40′</b>Đọc seq04, đối chiếu các điểm bất thường với tốc độ, kích thước và góc yaw. Gửi đề xuất có số cho Nam.</span></label>
+<label class="task"><input type="checkbox" id="p4t2"><span><b>T3 · 40–80′</b>Lập danh sách mẫu cùng Thủy, kiểm seq04. Thống kê số cờ, số đã xem, đúng và sai theo luật từ bản flags Đức cập nhật. Gửi bảng precision cho Đức trước phút 75.</span></label>
+<label class="task"><input type="checkbox" id="p4t3"><span><b>T4 · 80–95′</b>Kiểm chéo seq02 của Đức. Kiểm tra nhận định 05 theo đúng phạm vi chứng cứ. Giao nội dung slide 3 cho Thủy dựa trên số px Nam đã tổng hợp.</span></label>
+<label class="task"><input type="checkbox" id="p4t4"><span><b>T5 · 95–135′</b>Nhận 3 dòng đề xuất QC của từng chủ sequence và phần 05 do Nam soạn từ số liệu Đức gửi. Chốt 15 dòng qc6.csv và decision.md, gửi quyết định cho Nam và slide 5 cho Thủy trước phút 118.</span></label>
+<label class="task"><input type="checkbox" id="p4t5"><span><b>Cá nhân</b>Trước phút 120, gửi báo cáo riêng cho Đức. Đối chiếu tên tệp dưới đây với MSSV trong TEAM.md.</span></label>
+<label class="task"><input type="checkbox" id="p4t6"><span><b>T6 · 135–180′</b>Trình bày slide 3 và 5, mỗi slide 60 giây. Giải thích vì sao chọn mã lỗi và điều kiện mở lại đúng đơn vị.</span></label>
+<label class="task"><input type="checkbox" id="p4t7"><span><b>LMS</b>Tự mở fork công khai, kiểm tra tệp của mình và nộp URL bằng tài khoản LMS cá nhân. Báo nhóm khi đã nộp.</span></label>
+<div class="snip"><div class="cmd"><span>Tạo bản cá nhân nếu chưa có</span></div><pre>$file = "report/team/2A202603241_NguyenManhQuang.md"
+if (!(Test-Path $file)) { Copy-Item report/team/MSSV_HoTen.md $file }</pre></div>
+<div class="head"><a href="#setup">Chuẩn bị máy cho seq04 ↓</a><a href="#personal">Viết báo cáo cá nhân ↓</a><a href="#team">Chọn lại ↑</a></div>
+</article>
+<p class="fine noPrint" id="saveNote">Dấu tích chỉ lưu trên trình duyệt này, không đồng bộ giữa các máy. Chọn lại tên để thu gọn.</p>
+<div class="note"><b>Cách chia việc khi số cờ không đều.</b> Mỗi người đọc một bảng health, đề xuất một ngưỡng, gửi 3 dòng QC nháp và chuẩn bị nội dung trình bày. Ai ít cờ sang máy bạn nhiều cờ để xem cùng, nhận phần tính số hoặc tra dòng chứng cứ. Người thực sự xem được ghi vào log. Thủy giữ log và ghép slide, Nam nhận phần soạn báo cáo nhóm để san việc.</div>
+</section>
+<section id="lab">
+<div class="box" style="margin-block-end:1.7rem">
+<div class="head"><h3>Nhánh A · Lịch xem 8 cờ thực hành</h3><a href="http://localhost:8080/tasks/86/jobs/88?frame=0" target="_blank" rel="noopener">Máy Nam · Mở job 88, frame 0 ↗</a></div>
+<p><b>T1 trên máy Nam.</b> Đã nạp seq01 vào task 86 với 20 frame, 10 track và 200 cuboid. Không tạo lại task này. Tại frame 0, so xe đỗ <b>track_id 4</b> và xe chạy <b>track_id 8</b> trên cam01, cam03 và cam05. Hộp có ôm điểm LiDAR và khớp thân xe trên ảnh không? Ghi nhận xét vào TEAM.md. Frame làm quen này miễn lượt.</p>
+<p><b>T3 sau khi Thủy duyệt.</b> Dưới đây là 13 ảnh đề nghị cho 8 cờ. Chỉ ghi nhật ký khi xem thật. Mỗi tổ hợp sequence, frame, camera mới đều tính một lượt. Nếu giao diện bật nhiều camera, kiểm lại số ảnh thực mở trước khi chuyển frame.</p>
+<dl class="rules">
+<dt>Nam · 01 · 5 ảnh</dt><dd>Cam03 tại F7, F8, F19, theo xe đỗ 4. So xe chạy 8 ở F7–8 và xe 7 ở F19. Cam01 tại F9 và F10, xem hộp track 3 tăng 25% chiều dài có còn vừa xe không.</dd>
+<dt>Đức · 02 · 0 cờ</dt><dd>Đối chiếu cả 10 track của 02 với ngưỡng. Sang máy Thủy để xem lại F11–12 của 03 trên cam01 khi hai ảnh đã mở. Ghi nhận riêng hai ID, không tính thêm lượt khi chỉ xem lại.</dd>
+<dt>Thủy · 03 · 6 ảnh</dt><dd>Cam05 tại F4, F9, F10, so xe chạy 7 với xe đỗ 4. Cam01 tại F6, kiểm đầu xe và hướng hộp track 2. Cam01 tại F11 và F12, theo ID 4 rồi 6 để kiểm hai cờ tốc độ 84 m/s.</dd>
+<dt>Quang · 04 · 2 ảnh</dt><dd>Cam01 tại F0, xem xe ở track 5 có phù hợp chiều dài 9,50 m không. Cam01 tại F6, kiểm tra hộp track 90 có xe hay bị che khuất khi số điểm sau lọc bằng 0.</dd>
+</dl>
+<p class="fine">Kế hoạch dùng 13/30 lượt nếu mỗi lần chỉ mở camera đã chọn. Khi làm đủ, track 4 của 01 và track 7 của 03 đã chạm trần 3 lượt mỗi track. Xem <a href="ket-qua/check_report.md">bảng số đo</a> trong repo. Những dấu hiệu này cần được xác nhận bằng mắt.</p>
+</div>
+<div class="head"><h2>Quy trình 180 phút</h2><button class="plain" id="expand" hidden>Mở tất cả các bước</button></div>
+<div class="steps"><a href="#t1" class=""><span>T1 · 15′</span>Ba nhân chứng</a><a href="#t2" class=""><span>T2 · 40′</span>Chọn ngưỡng</a><a href="#t3" class="critical"><span>T3 · 80′</span>Khóa ngưỡng</a><a href="#t4" class=""><span>T4 · 95′</span>Kiểm tra 05</a><a href="#t5" class="critical"><span>T5 · 135′</span>Khóa bài</a><a href="#t6" class=""><span>T6 · 180′</span>Trình bày</a></div>
+<p class="sub">Các mốc tính từ lúc bắt đầu buổi lab. Chạy lệnh trong PowerShell tại thư mục gốc chứa <code>check_setup.py</code>. Dừng khi có lỗi và đọc thông báo trước khi chạy tiếp.</p>
+<details id="setup" open><summary><span class="phase">00</span>Chuẩn bị máy, fork và cách bàn giao</summary><div class="body">
+<h3>Một fork chung, bốn CVAT local</h3>
+<ol><li><b>Nam</b> xác nhận fork public từ repo Student, mời 3 bạn làm collaborator và gửi URL HTTPS. Mỗi người clone một bản. Nếu đã clone, kiểm tra <code>git remote -v</code> và <code>git branch --show-current</code>.</li>
+<li><b>Đức</b> giữ bản tổng hợp trên nhánh nộp của fork. Để tránh ghi đè tệp, mọi người chuyển đúng tệp phụ trách cho Đức qua kênh nội bộ của nhóm, ghi rõ tên tệp, phiên bản và người sửa. Chỉ Đức push 2 mốc. Kiểm tra lại trên fork sau mỗi lần push.</li>
+<li><b>Cả nhóm</b> cài Python ≥ 3.10 và bật CVAT local ≥ 2.84.0 trên từng máy. Mỗi người dùng tài khoản riêng. Giải nén <code>day27_practice.zip</code> từ coach để có trực tiếp <code>data/sequence_01</code> đến <code>data/sequence_04</code>. Một sequence chỉ tạo task trên một máy.</li></ol>
+<div class="warn"><b>Kiểm tra tên trước buổi học.</b> Tên origin trong bản đã đọc là <code>K5-L23-Day27-Nhom04n-Fusion-Audit-Student</code>. Mẫu của SUBMISSION.md là <code>K5-&lt;Level&gt;-DAY27-&lt;TenNhom&gt;-FusionAudit</code>. Dùng level coach công bố và tên nhóm viết liền không dấu. Xác minh fork, chế độ public và URL thực tế trước khi chia sẻ.</div>
+<div class="snip"><div class="cmd"><span>Cả nhóm · kiểm môi trường</span></div><pre>$env:PYTHONUTF8 = "1"
+python --version
+python -m pip install -r requirements.txt
+python check_setup.py</pre></div>
+<div class="snip"><div class="cmd"><span>Sau khi có gói thực hành</span></div><pre>Get-ChildItem data -Directory
+python check_setup.py --data data --cvat-url http://localhost:8080</pre></div>
+<p>Nếu thiếu tệp, kiểm tra thư mục lồng, <code>labels.json</code>, <code>calib_log.json</code>, <code>detections_2d.json</code>, <code>lidar/*.pcd</code> và ảnh ba camera. Nếu chỉ thấy điểm 3D, kiểm tra phiên bản CVAT và tệp calibration đi kèm ảnh trong ZIP. Xem hướng dẫn nâng cấp có sao lưu trong README nếu bản cũ.</p>
+<p><b>Giới hạn dữ liệu.</b> Thấy thư mục <code>coach/</code> thì dừng và báo coach. Không tìm bản sạch từ bên ngoài. Nháp để ở <code>local/</code>, ZIP task ở <code>../d27-cvat/</code>. Không commit dữ liệu thô, ảnh, ảnh chụp CVAT, ZIP, mật khẩu, token hay <code>.env</code>. VinFast chỉ xem trong chương trình, không chụp hay chia sẻ, chỉ báo cáo số tổng hợp. Chỉ dùng AI khi coach cho phép, trên mã và số liệu, ghi cách kiểm lại, không gửi ảnh.</p></div></details>
+<details id="t1"><summary><span class="phase">T1 · 0–15′</span>Nạp cuboid và so ba nguồn ở frame 0</summary><div class="body">
+<p><b>Từng người tạo đúng một task.</b> Chọn tên bên dưới để đổi số sequence trong lệnh. Nhập tên đăng nhập khi PowerShell hỏi, sau đó nhập mật khẩu trong lời nhắc của script. Không lưu tài khoản trong file.</p>
+<label for="owner" class="noPrint">Máy tạo task &nbsp;</label><select id="owner" class="noPrint"><option value="01">Nam · seq01</option><option value="02">Đức · seq02</option><option value="03">Thủy · seq03</option><option value="04">Quang · seq04</option></select>
+<p class="fine">Đối chiếu biến <code>$s</code> trước khi chạy. Nam dùng 01, Đức 02, Thủy 03, Quang 04.</p>
+<div class="snip"><div class="cmd"><span>Tạo task CVAT · chỉ trên máy phụ trách</span></div><pre id="cv">$s = "01"
+$userCVAT = Read-Host "Ten dang nhap CVAT local"
+python scripts/build_cvat_task.py --seq "data/sequence_$s" --out "../d27-cvat/seq$s.zip"
+if ($LASTEXITCODE -eq 0) {
+  python scripts/push_cvat_labels.py create --seq "data/sequence_$s" --zip "../d27-cvat/seq$s.zip" --group 04N --host http://localhost:8080 --user $userCVAT
+}</pre></div>
+<ol><li>Sau khi nạp xong, cả nhóm đến máy Nam. Vào <a href="http://localhost:8080" target="_blank" rel="noopener">CVAT local</a> → Tasks → <code>D27-04N-seq01</code> → mở job → frame 0. Bật ảnh liên quan của <code>cam01</code>, <code>cam03</code>, <code>cam05</code>. Riêng phần làm quen này được miễn lượt. Chưa mở ảnh các sequence khác.</li>
+<li>Chọn một xe đỗ và một xe chạy dựa trên dịch chuyển tâm theo thời gian trong nhãn. Đọc thuộc tính <code>track_id</code> của Car. Nhấp đúp hình chiếu để tìm cuboid tương ứng. Kiểm xem hộp 3D ôm cụm điểm không, rồi so viền chiếu với thân xe trên ảnh. Ghi cụ thể nguồn nào bất đồng hoặc khớp cả ba.</li>
+<li>Nam điền <code>TEAM.md</code> ở gốc, gồm mã nhóm, lớp, nhánh, repo, họ tên, MSSV, email thật, P1–P4, vai trò và hai ID cùng nhận xét T1. Xóa chỗ trống mẫu. Chuyển cho Đức kiểm.</li></ol>
+<div class="snip"><div class="cmd"><span>Đức · mốc 15′</span></div><pre>python -m labkit --checkpoint team</pre></div>
+<p><b>Nhóm đã chọn nhánh A.</b> Dùng 6 luật sẵn có và chỉ điều chỉnh YAML. Phần <a href="#extra">nhánh B/C</a> để tham khảo. Nhánh bài tập khác với tên nhánh Git.</p></div></details>
+<details id="t2"><summary><span class="phase">T2 · 15–40′</span>Đọc bốn bảng health và chốt sáu ngưỡng</summary><div class="body">
+<p>Đức tạo các bảng trên máy tổng hợp và chuyển mỗi người bảng của mình. Nam khởi tạo YAML từ mẫu trên máy Nam. Không chép đè bản đã chỉnh.</p>
+<div class="snip"><div class="cmd"><span>Đức · tạo track_health_01.csv đến track_health_04.csv</span></div><pre>foreach ($s in "01","02","03","04") {
+  python -m labkit --health "sequence_$s"
+  if ($LASTEXITCODE -ne 0) { break }
+}</pre></div>
+<div class="snip"><div class="cmd"><span>Nam · tạo bản ngưỡng</span></div><pre>if (!(Test-Path ket-qua/thresholds.yaml)) { Copy-Item templates/thresholds.yaml ket-qua/thresholds.yaml }</pre></div>
+<ol><li>Mở CSV ở chế độ chỉ đọc. Mỗi dòng là một track. Lần lượt sắp xếp giảm dần <code>speed_ms</code>, <code>l_mean</code>, <code>size_cv</code>, <code>max_yaw_jump_deg</code>, <code>median_residual_px</code>. Ô px trống là thiếu phép ghép, không quy về 0.</li>
+<li>Gửi Nam tên cột, tổng số track, khoảng giá trị của nhóm đông, ID và giá trị ngoại lệ, ngưỡng đề xuất. Nam so cả bốn sequence, tìm khoảng cách giữa nhóm đông và đuôi phân bố. Không chọn ngưỡng chỉ vì một track.</li>
+<li>Ghi mỗi lý do cùng dòng như <code>size_cv: [giá trị]  # lý do: [n/N] track dưới [a], nhóm còn lại từ [b]</code>. Thay mọi phần trong ngoặc bằng số thực đo. Dùng dấu chấm thập phân cho YAML.</li></ol>
+<dl class="rules">
+<dt>calib_min_frames<br>moving_px</dt><dd>Đếm độ dài chuỗi frame lệch liên tiếp và đo chênh trung vị xe chạy trừ xe đỗ cùng camera, cùng frame. So với các đoạn ổn định.</dd>
+<dt>size_cv<br>yaw_jump_deg</dt><dd>Đối chiếu độ biến thiên kích thước và bước nhảy góc lớn nhất. Xem cả chiều rộng, cao khi chiều dài không đổi.</dd>
+<dt>v_max_car_ms<br>no_support_frames</dt><dd>Dùng tốc độ thường gặp làm mốc rồi so tốc độ từng bước. Đếm chuỗi frame có ít điểm trong hộp sau khi bỏ mặt đường. Ghi rõ nếu phải giữ mặc định vì thiếu bằng chứng.</dd>
+</dl>
+<p><b>Giữ <code>calib_deg: 0.5</code></b> theo tiêu chí lô. Sáu khóa trên đều cần <code># lý do:</code> có nội dung. Điền cả lý do cho <code>moving_speed_ms</code> trong mẫu, giải thích cách chia xe đỗ/chạy. Giữ các khóa còn lại và danh sách luật của nhánh đã chọn.</p>
+<p>Bảng health chỉ tóm tắt theo track. Với ngưỡng theo thời gian, đối chiếu <code>labels.json</code>, số liệu từng frame và các đoạn cờ của 01–04 ở T3. Không suy diễn độ dài chuỗi hoặc số điểm từ một trung vị.</p>
+<div class="snip"><div class="cmd"><span>Đức · nhận YAML của Nam và kiểm phút 40</span></div><pre>python -m labkit --checkpoint thresholds</pre></div></div></details>
+<details id="t3"><summary><span class="phase">T3 · 40–80′</span>Xác nhận cờ, quản lý 30 lượt và đẩy tag</summary><div class="body">
+<h3>40–48′ · Tạo cờ, chọn mẫu</h3>
+<div class="snip"><div class="cmd"><span>Đức · chỉ chạy lần đầu trên 01–04</span></div><pre>foreach ($s in "01","02","03","04") {
+  $out = "ket-qua/flags_$s.csv"
+  if (Test-Path $out) { throw "Da co $out - kiem tra truoc khi ghi de" }
+  python scripts/fusion_checks_l2.py --seq "data/sequence_$s" --thresholds ket-qua/thresholds.yaml --out $out
+  if ($LASTEXITCODE -ne 0) { break }
+}</pre></div>
+<p>Thủy chép <code>templates/audit_log.csv</code>, Đức chép <code>templates/check_report.md</code> vào <code>ket-qua/</code> trên máy tương ứng nếu chưa có. Đức chuyển danh sách cờ cho 4 người. Quang nhóm theo <code>rule</code>, ưu tiên đủ <b>ít nhất 3 cờ mỗi luật hoặc tất cả nếu ít hơn</b> trên tập thực hành. Tính cả cờ nghi sai. Xem <a href="#rules">bảng dấu hiệu</a> trước khi chọn.</p>
+<div class="note"><b>Quỹ đề xuất</b> dành 5 lượt ban đầu cho mỗi sequence 01–04, thêm 4 lượt linh hoạt cho luật còn thiếu và giữ 6 lượt cho 05. Thủy điều chuyển khi cần. Trần bắt buộc là <b>30 toàn nhóm · 10 mỗi sequence · 3 mỗi track trong sequence</b>. Chạy số liệu không tốn lượt.</div>
+<h3>48–68′ · Mỗi lần xem ảnh làm theo 4 bước</h3>
+<ol><li><b>Đề nghị.</b> Chủ sequence gửi Thủy bộ <code>seq / frame / cam / track_id / rule / lý do</code>. Cờ camera không có track thì chọn một xe thực sự nhìn thấy trong đoạn. Cờ track thiếu camera thì chọn camera nhìn rõ xe. Giữ nguyên cột gốc do script sinh.</li>
+<li><b>Duyệt.</b> Thủy dò khóa <code>(seq, frame, cam)</code> đã mở và kiểm cả ba trần. Xem lại cùng ảnh không tốn thêm. Đổi frame hoặc camera là ảnh mới. Nếu cần mở nhiều camera, tính từng ảnh. Không tua cả chuỗi khi đang bật ảnh.</li>
+<li><b>Xem.</b> Tại đúng máy CVAT, đến frame trong khoảng cờ và đúng camera. So điểm trong hộp, hướng xe, vị trí hình chiếu, nhóm xe đỗ/chạy. Đối chiếu số từ script. Nếu cần ảnh mới để xác minh biên lỗi, xin lượt trước. Không sửa nhãn gốc khi đang kiểm.</li>
+<li><b>Ghi.</b> Chỉ Thủy ghi một dòng mỗi lượt mới. Đức đặt <code>checked=yes</code> và <code>correct=yes</code> nếu cờ đúng, <code>correct=no</code> nếu sai. Chưa xem thì để trống cả hai. Nếu chưa kết luận được, mô tả rõ trong log, tách khỏi số đã phân định và nêu hạn chế. Không biến cờ chưa rõ thành cờ sai.</li></ol>
+<div class="snip"><div class="cmd"><span>Khuôn audit_log.csv · thay các ký hiệu bằng dữ liệu thật</span></div><pre>seq,frame,track_id,cam,reviewer,reason,finding
+sequence_0N,F,ID,cam0X,Pn,"Luật và dấu hiệu cần kiểm","Quan sát thực tế kèm số và đơn vị"</pre></div>
+<p>Gửi thêm cho Đức và Quang <code>tệp flags + dòng | frame_from–frame_to | kết luận | số đo | dòng log</code>. Giữ tên sequence thống nhất. CSV dùng UTF-8, phân cách bằng dấu phẩy, đặt văn bản có dấu phẩy trong dấu nháy kép.</p>
+<h3>68–75′ · Đếm và giải thích</h3>
+<p>Quang đếm từng luật theo sequence, kiểm tra <b>đúng + sai = số đã xem có kết luận</b>. Precision ghi dạng <b>đúng/đã xem</b>, chẳng hạn 3/4 là ví dụ định dạng. Nếu không có cờ thì ghi 0 cờ, precision không xác định. Số cờ có thể khác số lượt vì một ảnh có thể làm rõ nhiều cờ.</p>
+<p>Đức ghép bảng vào <code>check_report.md</code>. Nam bổ sung so sánh px, ghi rõ sequence không có cờ, đã kiểm ngưỡng quá lỏng hay chưa và lý do chỉnh hoặc giữ. Nếu cần chạy lại trước khóa, xuất ra <code>local/</code> để đối chiếu. Chỉ chuyển đánh dấu còn đúng với cùng cờ, giữ toàn bộ lượt đã dùng, kiểm lại mẫu và cập nhật bản cuối trước khi tag.</p>
+<h3>75–80′ · Đức khóa bản T1–T3</h3>
+<p>Thu đủ TEAM, 4 bảng health, YAML, 4 bảng flags, log và check report. Chạy từng lệnh, kiểm tra nhánh nộp, origin, tệp đã stage và kết quả labkit. Nếu <code>git tag --list</code> đã in tên tag, dừng để đối chiếu với coach. Không dời hay ghi đè tag.</p>
+<div class="snip"><div class="cmd"><span>Đức · kiểm tra trước khi khóa</span></div><pre>git status -sb
+git remote -v
+git tag --list lock-d27
+git add -- TEAM.md ket-qua/thresholds.yaml ket-qua/track_health_0[1-4].csv ket-qua/flags_0[1-4].csv ket-qua/audit_log.csv ket-qua/check_report.md
+git diff --cached --name-only
+python -m labkit --checkpoint flags</pre></div>
+<p>Nếu nhóm làm B/C, thêm đúng mã nguồn đã soát vào commit này. Khi mốc flags đạt, không còn tệp thừa và tag chưa tồn tại, chạy từng dòng sau. Dừng nếu bất kỳ dòng nào thất bại.</p>
+<div class="snip"><div class="cmd"><span>Đức · phút 80 · đối chiếu hai mã commit cuối</span></div><pre>git commit -m "Khoa nguong Day 27 - 04n"
+git tag lock-d27
+git push origin HEAD
+git push origin lock-d27
+git rev-parse lock-d27
+git ls-remote --tags origin refs/tags/lock-d27</pre></div>
+<p><b>Chỉ sang T4 khi tag trên fork trỏ đúng commit và coach phát gói 05.</b> Giữ nguyên ngưỡng từ đây.</p></div></details>
+<details id="t4"><summary><span class="phase">T4 · 80–95′</span>Đức chạy duy nhất một lần trên sequence 05</summary><div class="body">
+<div class="warn"><b>Chỉ một người, một lần chạy.</b> Không chạy thử trên 05, không lặp theo máy và không tinh chỉnh theo kết quả. Nếu có lỗi khi chạy, giữ thông báo và báo coach trước khi thao tác tiếp.</div>
+<p>Giải nén <code>day27_holdout_seq05.zip</code> thành <code>data/sequence_05</code> trên máy Đức. Kiểm tra tag, cấu trúc và thay đổi của ngưỡng cùng mã. Lệnh diff phải không hiển thị thay đổi. Xác nhận chưa ai chạy 05.</p>
+<div class="snip"><div class="cmd"><span>Kiểm trước · Test-Path phải trả False</span></div><pre>git diff lock-d27 -- ket-qua/thresholds.yaml scripts/fusion_checks_l2.py
+python check_setup.py --data data --cvat-url http://localhost:8080
+Test-Path ket-qua/flags_holdout.csv</pre></div>
+<div class="snip"><div class="cmd"><span>Đức · lệnh holdout duy nhất</span></div><pre>if (Test-Path ket-qua/flags_holdout.csv) { throw "Da co ket qua 05" } else {
+  python scripts/fusion_checks_l2.py --seq data/sequence_05 --thresholds ket-qua/thresholds.yaml --out ket-qua/flags_holdout.csv
+}</pre></div>
+<div class="snip"><div class="cmd"><span>Đức · kiểm mốc 95′</span></div><pre>python -m labkit --checkpoint holdout</pre></div>
+<p>Đức lưu bản gốc trong <code>local/</code>, ghi số cờ theo luật, camera, track và khoảng frame cho Nam, Quang và slide 4. Nếu còn lượt và cần xác nhận, dùng riêng hai script tạo task T1 với <code>$s = "05"</code> tại máy Đức. Thủy ghi tiếp vào cùng log. Không thay đổi các phát hiện gốc, không suy đoán độ chính xác khi chưa có nhãn chuẩn.</p></div></details>
+<details id="t5"><summary><span class="phase">T5 · 95–135′</span>Hoàn thành QC 6, báo cáo và bản nộp</summary><div class="body">
+<h3>95–110′ · Mỗi người gửi ba dòng QC nháp</h3>
+<p>Quang chép mẫu <code>templates/qc6.csv</code> và <code>templates/decision.md</code> vào <code>ket-qua/</code> nếu chưa có. Mỗi người gửi nhận định cho cam01, cam03, cam05 của sequence mình. Nam soạn thêm 3 dòng cho 05 từ kết quả Đức chuyển để Đức rảnh tay kiểm Git. Quang đối chiếu và chốt <b>5 × 3 = 15 dòng</b> không trùng cặp.</p>
+<div class="snip"><div class="cmd"><span>Giữ nguyên tiêu đề của qc6.csv</span></div><pre>seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition</pre></div>
+<ol><li>Ghi frame bắt đầu bậc lệch khi có bằng chứng, để trống nếu chưa xác định. <code>sync_signature</code> nhận <code>co</code>, <code>khong</code> hoặc <code>chua_kiem</code>. Đếm cờ đúng và sai đã xác nhận trên camera, tránh nhân ba lỗi track thiếu camera.</li>
+<li>Tra mã nguyên nhân ở <a href="#rules">bảng lỗi</a>. Với Hold đã kiểm hoặc Rework, cần mã hợp lệ. Khi còn nghi ngờ, ghi giả thuyết và điều kiện phân biệt trong quyết định.</li>
+<li>Trong <code>decision.md</code> ghi sequence, đơn vị nhỏ nhất, quyết định, số đo kèm nguồn và điều kiện. Lỗi nhãn một xe chỉ khoanh track và đoạn liên quan. Lỗi camera thì chỉ rõ camera từ frame nào.</li></ol>
+<div class="thirds">
+<div><h4>Release · Giao</h4><p>Đã kiểm đủ mẫu, số đo trong ngưỡng, không có lỗi xác nhận. Ghi phạm vi đã kiểm và số làm căn cứ.</p></div>
+<div><h4>Hold · Chờ kiểm</h4><p>Thiếu bằng chứng hoặc hết lượt. Nêu cần đo gì, ở đâu, kết quả thế nào mới được giao.</p></div>
+<div><h4>Rework · Làm lại</h4><p>Lỗi đã xác nhận. Ghi phần cần sửa, phép kiểm lại và tiêu chí để chấp nhận sau sửa.</p></div>
+</div>
+<div class="warn"><b>Sequence chưa kịp kiểm</b> dùng <code>sync_signature=chua_kiem</code>, <code>verdict=Hold</code>, để trống <code>main_root_cause</code> hoặc điền <code>chua_kiem</code>. Luôn có <code>condition</code> cho Hold và Rework.</div>
+<h3>110–125′ · Chốt báo cáo và PDF</h3>
+<p>Nam hoàn tất <code>report/team/group_report.md</code> gồm nhóm và nhánh, ngưỡng đã khóa, precision và tổng lượt, kết quả 05, quyết định, điều kiện và phân công. Từng bạn gửi <a href="#personal">báo cáo cá nhân</a> trước phút 120. Thủy ghép nội dung <a href="#t6">5 slide</a>, kiểm số liệu và xuất <code>ket-qua/present.pdf</code> trước phút 125.</p>
+<h3>125–135′ · Chạy kiểm tra và push</h3>
+<p>Đức đối chiếu <a href="#submit">danh sách nộp</a>, nhận log có cả lượt 05. Xem từng tên đã stage và kết quả kiểm tra. Lệnh diff ngưỡng phải rỗng. Nếu labkit báo lỗi, sửa đúng tệp, stage lại rồi kiểm lại.</p>
+<div class="snip"><div class="cmd"><span>Đức · yêu cầu mã thoát 0</span></div><pre>git status --short
+git diff lock-d27 -- ket-qua/thresholds.yaml
+git add -- ket-qua/audit_log.csv ket-qua/flags_holdout.csv ket-qua/qc6.csv ket-qua/decision.md ket-qua/present.pdf report/team/group_report.md
+git add -- report/team/2A202603243_LuuNhatNam.md report/team/2A202603334_LeHoangDuc.md report/team/2A202604042_TranHuuThuy.md report/team/2A202603241_NguyenManhQuang.md
+git diff --cached --name-only
+python -m labkit --checkpoint submit</pre></div>
+<div class="snip"><div class="cmd"><span>Chỉ sau khi đạt · chạy từng dòng và đối chiếu mã commit</span></div><pre>git commit -m "Hoan tat Fusion Audit Day 27 - 04n"
+git push origin HEAD
+git status -sb
+git rev-parse HEAD
+git ls-remote origin "refs/heads/$(git branch --show-current)"</pre></div>
+<p>Mở fork ẩn danh và kiểm tra tệp thực tế trên nhánh nộp. Giữ nguyên tag phút 80. Không chờ đến T6 mới xuất PDF.</p></div></details>
+<details id="t6"><summary><span class="phase">T6 · 135–180′</span>Trình bày 6 phút và trả lời 3 phút</summary><div class="body">
+<p>Thủy ghép đúng 5 slide. Mỗi nhận định cần số đo, đơn vị và tên tệp kèm dòng hoặc khóa tra cứu. Chỉ dùng bảng, biểu đồ và sơ đồ trong PDF. Khi cần, mở lại ảnh đã xem trong CVAT local theo quy định.</p>
+<ol><li><b>Nam · 75 giây.</b> Phân bố và một ngưỡng đã khóa. Nêu số track hai phía và lý do chọn.</li>
+<li><b>Thủy · 90 giây.</b> Một cờ đúng, một cờ sai và precision. Nếu không quan sát thấy một loại, ghi số thực tế và giới hạn mẫu.</li>
+<li><b>Quang · 60 giây.</b> Số px xe đỗ và chạy trên cùng camera, khoảng frame, kết luận calibration hay đồng bộ.</li>
+<li><b>Đức · 75 giây.</b> Bằng chứng khóa trước khi chạy 05, số cờ và phạm vi đã kiểm.</li>
+<li><b>Quang · 60 giây.</b> Đơn vị giao, giữ hoặc sửa, mã nguyên nhân, số chứng minh và điều kiện kiểm lại.</li></ol>
+<p>Khi bị hỏi, người phụ trách chỉ tới dòng số liệu. Nếu chưa kiểm, nói rõ cần kiểm thêm gì. Sau trình bày, từng người kiểm tra trạng thái nộp LMS.</p></div></details>
+<details id="extra"><summary><span class="phase">A / B / C</span>Chọn mức làm và phần cộng điểm</summary><div class="body">
+<p><b>A · Quy trình chính.</b> Giữ nguyên bộ luật, chỉnh ngưỡng có căn cứ, xác nhận trên CVAT và ghi precision. Rubric ước tính làm trọn A đạt khoảng 85–90/100.</p>
+<p><b>B · Nếu nhóm sẵn sàng trước phút 40.</b> Nam và Đức mỗi người thiết kế một luật mới cho 01–04. Đức ghép theo <code>rule_template()</code>, đăng ký <code>@rule</code> và thêm tên vào <code>rules_on</code>. Quang kiểm precision từng luật, Nam lập bảng trung vị xe đỗ/chạy theo camera. Thủy ghi lượt và đối chiếu thử sửa lỗi LBL đã xác nhận trên bản thực hành riêng, xuất lại đúng định dạng rồi kiểm cờ trước/sau.</p>
+<p><b>C · Thống nhất phạm vi với coach.</b> Sổ lệnh nêu thêm CUSUM theo frame, hồi quy độ lệch theo tốc độ từng camera và recall có mẫu số từ lỗi nhóm xác nhận. Bản HTML đầy đủ còn nêu ít nhất 5 luật tự viết và so sánh calibration bằng task thứ hai. Chỉ dùng dữ liệu được phép, không tìm bản sạch ngoài gói, không nộp ảnh.</p>
+<p><b>Xưởng CVAT · Tùy chọn +10.</b> Viết ≥3 thẻ nhu cầu có bằng chứng, hiện trạng và hành vi mong muốn. Hiện thực ít nhất một thẻ trên 01–04, chạy lại được bằng ≤5 dòng lệnh. Đo trước/sau có mẫu số, demo ≤2 phút và nêu giới hạn. Nộp <code>ket-qua/cvat_features.md</code> và <code>ket-qua/tinh-nang/</code> sau khi kiểm tệp. Không cho tính năng sửa kết quả holdout.</p></div></details></section>
+<section id="rules"><h2>Tra lỗi khi mở CVAT</h2>
+<p class="sub">Cờ là dấu hiệu cần kiểm. Trước khi gán nguyên nhân, xác định đúng camera hoặc track và cả hai đầu khoảng frame.</p>
+<div class="cols">
+<div class="box"><h3>Calibration · SNS</h3><p>Xe đỗ lẫn xe chạy lệch tương tự trên cùng camera. Tìm bước nhảy rồi duy trì từ frame F. Đối chiếu trước và sau F, kiểm tra cuboid vẫn khớp điểm LiDAR.</p><p><code>calib_step</code> so góc từ trung vị px theo frame với 0,5° trong nhiều frame liên tiếp. Với fx = 1000 px, 0,5° xấp xỉ 9 px ở tâm ảnh.</p></div>
+<div class="box"><h3>Đồng bộ · SNS hoặc PRC</h3><p>Xe đỗ khớp, xe chạy lệch theo chuyển động. So xe nhanh và chậm trên cùng camera. Ghi ID, frame và trung vị px của cả hai nhóm.</p><p><code>moving_only</code> xét chênh lệch trung vị chạy − đỗ theo từng frame. Frame thiếu một nhóm chưa đủ để so.</p></div>
+</div>
+<div class="box" style="margin-block-start:1rem">
+<h3>Cờ trên từng track</h3>
+<dl class="rules">
+<dt>size_plausible</dt><dd>So l, w, h với <code>car_size_range</code>. Kiểm hộp ôm điểm và đúng loại xe. Sai kích thước hoặc lớp đã xác nhận → LBL.</dd>
+<dt>size_drift</dt><dd>So từng chiều với trung vị 3 quan sát đầu. Luật báo khi tỷ lệ lệch vượt 2 × <code>size_cv</code>. Giá trị hiển thị chỉ tóm tắt chiều dài, nên kiểm cả rộng và cao → LBL.</dd>
+<dt>yaw_flip</dt><dd>Luật <code>size_drift</code> còn sinh cờ này. Xem hướng đầu xe và bước nhảy yaw liền kề. Nếu lật sai → LBL. Thêm dòng riêng vào check_report nếu xuất hiện, tránh đếm trùng.</dd>
+<dt>implied_speed</dt><dd>So khoảng dịch tâm chia cho chênh thời gian với ngưỡng. Kiểm đổi ID, nhảy hộp, mốc thời gian và khoảng trống trước khi kết luận. Nhầm ID → LBL.</dd>
+<dt>no_support</dt><dd>Hộp có ít hơn <code>min_points</code> điểm trong nhiều frame. Loại trừ che khuất, xe xa hoặc hộp đặt lệch trước khi gọi box ma → LBL hoặc MDL.</dd>
+</dl><p class="fine">Lưu ý mép ảnh có thể lệch thêm. Script ghép tâm hình chiếu với detection 2D mô phỏng gần nhất trong ngưỡng, có thể ghép nhầm khi xe đứng sát nhau. Không dùng một số px đơn lẻ để kết luận.</p></div>
+<details id="measure"><summary><span class="phase">01–04</span>Cách lấy trung vị px theo camera và frame</summary><div class="body">
+<p>Lệnh hỗ trợ dưới đây chỉ đọc số liệu thực hành qua hàm của repo, không mở ảnh và không thay đổi bộ luật. Dùng khi coach cho phép. Chọn đúng sequence, camera và khoảng frame đang kiểm bằng cách đổi bốn biến đầu. Mặc định minh họa cách chọn toàn đoạn 01 trên cam01.</p>
+<div class="snip"><div class="cmd"><span>PowerShell · chỉ 01–04 · chạy từ gốc repo</span></div><pre>@'
+seq, cam, start, end = "01", "cam01", 0, 19
+import sys, yaml
+from pathlib import Path
+from statistics import median
+sys.path.insert(0, "scripts")
+import fusion_checks_l2 as fc
+assert seq in ("01", "02", "03", "04")
+th = {**fc.DEFAULTS, **yaml.safe_load(Path("ket-qua/thresholds.yaml").read_text(encoding="utf-8"))}
+ctx = fc.load_context(Path("data") / ("sequence_" + seq), th)
+rows = [r for r in ctx["residuals"] if r["cam"] == cam and start &lt;= r["frame"] &lt;= end]
+for f in range(start, end + 1):
+    both = []
+    for move in (False, True):
+        part = [r for r in rows if r["frame"] == f and r["moving"] == move]
+        px = [r["px"] for r in part]
+        both.append(round(median(px), 2) if px else None)
+        print(f, "chay" if move else "do", "n", len(px), "px", both[-1], "IDs", [r["track_id"] for r in part])
+    if None not in both:
+        print("frame", f, "chenh px", round(both[1] - both[0], 2))
+'@ | python -</pre></div>
+<p>Ghi số xe và trung vị của từng nhóm ở frame liên quan. <code>None</code> là thiếu mẫu. Kiểm một track thực trong danh sách bằng lượt đã duyệt. Cột <code>median_residual_px</code> trong bảng health gộp theo track nên không thay thế phép so này.</p></div></details>
+</section>
+<section id="submit">
+<h2>Trước khi nộp bài</h2>
+<p class="sub">Mốc submit kiểm cả các chặng trước. Labkit kiểm cấu trúc, coach đánh giá nhận định và bằng chứng.</p>
+<div class="box" id="personal">
+<h3>Báo cáo cá nhân · mỗi người một tệp</h3>
+<p>Sao chép <code>report/team/MSSV_HoTen.md</code> theo tên bên dưới. Có lệnh tạo sẵn ở <a href="#team">phần từng người</a>. Thay tiêu đề mẫu, điền email, bí danh, vai trò, đóng góp, tệp và dòng chứng minh. Xóa dấu <code>...</code> còn sót.</p>
+<div><b>Lưu Nhật Nam</b><br><code>report/team/2A202603243_LuuNhatNam.md</code></div><div><b>Lê Hoàng Đức</b><br><code>report/team/2A202603334_LeHoangDuc.md</code></div><div><b>Trần Hữu Thủy</b><br><code>report/team/2A202604042_TranHuuThuy.md</code></div><div><b>Nguyễn Mạnh Quang</b><br><code>report/team/2A202603241_NguyenManhQuang.md</code></div>
+<p>Kể một ngưỡng đã đề xuất kèm số, một cờ đã tận mắt xem với seq/frame/track/camera và lý do đúng sai, một lần đổi ý vì số mới, cùng dấu hiệu phân biệt hai lỗi cảm biến. Nếu sequence mình sạch, sang máy bạn xem lại một ảnh đã mở để có bằng chứng cá nhân. Ghi trung thực phần đã làm.</p>
+<h4>Ba câu Exit ticket cần tự trả lời</h4>
+<ol><li>Xe đỗ khớp nhưng xe chạy lệch 10 px. Nghi lỗi gì, mã nguyên nhân nào và vì sao?</li><li>Tại sao phải khóa ngưỡng trước khi chạy sequence 05?</li><li>Cờ <code>implied_speed</code> báo xe con chạy 80 m/s. Nêu hai giả thuyết và cách dùng một lượt mở ảnh để phân biệt.</li></ol>
+<p>Nếu coach có form riêng, làm thêm theo hướng dẫn của lớp.</p></div>
+<div class="box" style="margin-block-start:1rem">
+<h3>Đức kiểm hồ sơ, cả nhóm kiểm LMS</h3>
+<label class="task"><input type="checkbox" id="final0"><span>TEAM.md có đủ 4 MSSV, vai trò và nhận xét T1. Có 4 track_health, thresholds.yaml kèm lý do và 4 flags của 01–04.</span></label>
+<label class="task"><input type="checkbox" id="final1"><span>Tag lock-d27 trên fork đúng commit T1–T3. audit_log.csv khớp lượt, check_report.md có precision và số px.</span></label>
+<label class="task"><input type="checkbox" id="final2"><span>flags_holdout.csv từ đúng một lần chạy. qc6.csv đủ 15 cặp và khớp decision.md. Mỗi Hold/Rework có điều kiện.</span></label>
+<label class="task"><input type="checkbox" id="final3"><span>present.pdf mở được, đúng 5 slide, không ảnh dữ liệu. report/team/ có group_report.md và đủ 4 báo cáo cá nhân.</span></label>
+<label class="task"><input type="checkbox" id="final4"><span>Đã soát tệp Git, checkpoint submit trả 0. Bản cuối có trên fork public, xem được URL trong cửa sổ ẩn danh.</span></label>
+<label class="task"><input type="checkbox" id="final5"><span>Nam, Đức, Thủy và Quang đã tự nộp cùng URL HTTPS của fork trên LMS và kiểm trạng thái từng tài khoản.</span></label>
+<div class="warn"><b>Hạn LMS mặc định · GMT+7.</b> Ca sáng nộp trước 23h59 cùng ngày. Ca chiều hoặc tối nộp trước 11h59 hôm sau. Ưu tiên mốc Key Coach công bố. Mốc khóa bài ở lớp vẫn là phút 135.</div>
+<p class="fine">Rubric 100 điểm gồm ngưỡng 15, xác nhận và nhật ký 20, nhận diện lỗi 20, holdout 15, QC và quyết định 15, trình bày 10, Exit ticket 5. Dấu tích chỉ dùng tự kiểm trên máy này.</p>
+</div>
+</section></div></main>
+<footer class="wrap"><b>Đối chiếu tài liệu trong repo</b> · Các liên kết tệp hoạt động khi đặt HTML ở thư mục gốc.<br>
+<a href="README.md">Tổng quan</a><a href="docs/lab-day27.html">Đề đầy đủ</a><a href="ngay-27/lab-27.md">Sổ lệnh</a><a href="TEAM.md">Mẫu nhóm</a><a href="CHECKPOINTS.md">Các mốc</a><a href="RULES.md">Quy định</a><a href="RUBRIC.md">Rubric</a><a href="SUBMISSION.md">Nộp bài</a><a href="docs/lab/timer-lab-27.html">Đồng hồ lab</a><a href="ngay-27/nang-cao-cvat.md">Xưởng CVAT</a><a href="report/team/MSSV_HoTen.md">Mẫu cá nhân</a><a href="#top">Về đầu trang ↑</a></footer>
+<script>
+const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const panels=all('.sheet'), cards=all('.person'), steps=all('details'), owner=one('#owner');
+const base=one('#cv').textContent;
+function changeCmd(){one('#cv').textContent=base.replace('$s = "01"','$s = "'+owner.value+'"')}
+owner.addEventListener('change',changeCmd);
+function person(id){
+  panels.forEach((p,i)=>{
+    p.hidden=p.id!==id;
+    cards[i].setAttribute('aria-expanded',String(!p.hidden));
+    if(!p.hidden){owner.value='0'+(i+1);changeCmd()}
+  })
+}
+function jump(){
+  const target=document.getElementById(location.hash.slice(1));
+  if(!target)return;
+  if(target.matches('.sheet'))person(target.id);
+  if(target.matches('details')){target.open=true;syncExpand()}
+  if(target.matches('.sheet,details'))target.scrollIntoView({block:'start'});
+}
+person('');
+cards.forEach((a,i)=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  const panel=panels[i], open=panel.hidden;
+  history.replaceState(null,'',open?a.hash:'#team');
+  person(open?panel.id:'');
+  if(open){panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'})}
+}));
+window.addEventListener('hashchange',jump);
+all('a[href^="#"]:not(.person)').forEach(a=>a.addEventListener('click',()=>{
+  const t=document.getElementById(a.hash.slice(1));
+  if(t&&t.matches('details'))t.open=true
+}));
+const expand=one('#expand');
+function syncExpand(){expand.textContent=steps.every(d=>d.open)?'Thu gọn các bước':'Mở tất cả các bước'}
+expand.hidden=false;
+expand.onclick=()=>{const open=!steps.every(d=>d.open);steps.forEach(d=>d.open=open);syncExpand()};
+steps.forEach(d=>d.addEventListener('toggle',syncExpand));
+const note=one('#saveNote');
+function unavailable(){note.textContent='Trình duyệt không lưu được tiến độ. Dấu tích chỉ có hiệu lực trong lần mở này.'}
+function count(){
+  panels.forEach(p=>{
+    let n=p.querySelectorAll('input:checked').length;
+    p.querySelector('.meter').hidden=false;
+    p.querySelector('progress').value=n;
+    p.querySelector('output').textContent=n+'/8 việc'
+  })
+}
+all('.task input').forEach(input=>{
+  const key='04n.day27.v1.'+input.id;
+  try{input.checked=localStorage.getItem(key)==='1'}catch{unavailable()}
+  input.onchange=()=>{try{localStorage.setItem(key,input.checked?'1':'0')}catch{unavailable()}count()}
+});
+count();
+all('.cmd').forEach(bar=>{
+  const btn=document.createElement('button'), pre=bar.nextElementSibling;
+  btn.type='button';btn.textContent='Sao chép';bar.append(btn);
+  btn.onclick=async()=>{
+    try{await navigator.clipboard.writeText(pre.textContent);btn.textContent='Đã sao chép'}
+    catch{
+      const range=document.createRange();range.selectNodeContents(pre);
+      const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+      btn.textContent='Đã chọn · nhấn Ctrl+C'
+    }
+    setTimeout(()=>btn.textContent='Sao chép',2400)
+  }
+});
+one('.print').hidden=false;one('.print').onclick=()=>window.print();
+let state;
+window.addEventListener('beforeprint',()=>{if(!state)state=steps.map(d=>d.open);steps.forEach(d=>d.open=true)});
+window.addEventListener('afterprint',()=>{if(state)steps.forEach((d,i)=>d.open=state[i]);state=null});
+const items=all('nav a');
+function mark(){
+  let active=items.filter(a=>one(a.hash).getBoundingClientRect().top<=120).pop();
+  items.forEach(a=>{if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+}
+window.addEventListener('scroll',mark,{passive:true});
+jump();mark();
+</script>
+</body>
+</html>
