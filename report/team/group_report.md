@@ -1,6 +1,6 @@
 # Báo cáo nhóm · Day 27
 
-**Nhóm 04n xác nhận đúng 8/8 cờ trên 41 track của sequence 01–04.** Với sequence 05, bộ luật báo thêm **3 cờ chưa xác nhận**. Nhóm đề xuất giữ `Hold` cho 05 đến khi kiểm tra ngoại chuẩn cam01 và danh tính hai xe ở F14–15. Kết quả 8/8 chỉ tính trên bốn sequence thực hành.
+**Nhóm 04n xác nhận đúng 8/8 cờ trên 41 track của sequence 01–04.** Với sequence 05, bộ luật báo thêm **3 cờ chưa xác nhận**. Nhóm giữ `Hold` cho cả ba camera của 05 đến khi kiểm tra ngoại chuẩn cam01 và danh tính hai xe ở F14–15. Kết quả 8/8 chỉ tính trên bốn sequence thực hành.
 
 ## 1. Thông tin nhóm
 
@@ -60,30 +60,37 @@ Cả ba dòng đều để trống `checked` và `correct`. Nhóm chưa tính pr
 
 **Kiểm track 3 và 8.** Hai tâm hộp cùng nhảy ở bước F14 → F15 nên có thể hai xe đã đổi ID. Cần so vị trí, kích thước và cụm điểm của từng xe trước và sau bước nhảy. Nếu ghép chéo hai ID làm cả hai quỹ đạo liên tục và khớp thân xe, xem xét một sự cố đổi ID. Nếu chỉ một hộp rời cụm điểm, kiểm lại vị trí hộp đó. Giữ riêng hai dòng cờ trong kết quả gốc.
 
-## 4. Quyết định bàn giao và điều kiện
+## 4. Quyết định bàn giao và điều kiện mở lại
 
-[Phiếu QC6 của Quang](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/096d3afb121ba186ee7c166fdc7ccc821fae3c2d/ket-qua/qc6.csv) có 15 dòng, gồm **2 Rework và 13 Hold**. Hai phạm vi cần sửa đều thuộc 01. Track 3 được đếm một lần tại cam01. Các điều kiện dưới đây tổng hợp theo [bản quyết định](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/096d3afb121ba186ee7c166fdc7ccc821fae3c2d/ket-qua/decision.md) và số liệu kiểm chéo.
+Theo [phiếu QC6](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/2549d790e24382c76287ff07615fb48699e7e10c/ket-qua/qc6.csv) và [quyết định bàn giao](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/2549d790e24382c76287ff07615fb48699e7e10c/ket-qua/decision.md) của Quang tại commit `2549d79`, nhóm yêu cầu sửa **2 phạm vi ở sequence 01** và giữ **13 phạm vi chờ kiểm tra**. Chưa có camera nào được `Release`.
 
-| Phạm vi | Bằng chứng | Đề xuất và điều kiện mở lại |
+Số trong ngoặc là số cờ đã xác nhận đúng ở từng dòng QC6. Mỗi cờ nhãn 3D dùng chung chỉ được tính tại camera kiểm tra chính.
+
+| Sequence | cam01 | cam03 | cam05 | Cờ đúng |
+|---|---|---|---|---:|
+| 01 | Rework (1) | Rework (1) | Hold (0) | 2 |
+| 02 | Hold (0) | Hold (0) | Hold (0) | 0 |
+| 03 | Hold (3) | Hold (0) | Hold (1) | 4 |
+| 04 | Hold (2) | Hold (0) | Hold (0) | 2 |
+| 05 | Hold (0) | Hold (0) | Hold (0) | 0 |
+
+QC6 ghi nhận **8 cờ đúng, 0 cờ sai**. Sequence 02 không phát sinh cờ. Sequence 05 có ba cờ đang chờ kiểm tra nên chưa tính vào hai cột đúng và sai.
+
+### Hai phạm vi cần sửa ở sequence 01
+
+| Phạm vi | Bằng chứng | Điều kiện mở lại |
 |---|---|---|
-| Cam03, F8–19 | Ngoại chuẩn nhảy 0,90° ở F8. Thử dùng ngoại chuẩn F7 làm sai số trung vị trên 85 cặp giảm từ 19,00 còn 2,53 px. | `Rework` · `SNS`. Rà ngoại chuẩn, chiếu kiểm F7, F8, F19. Hai nhóm xe phải hết lệch trái đồng loạt và hết đoạn vượt 0,5° trong ít nhất 3 frame liên tiếp. |
-| Track 3, F10–19 | Hộp dài thêm 25%. P1 thấy hộp dài thừa ở F10. Thử chiều dài 4,35 m giữ nguyên số điểm trong 10/10 frame cuối. | `Rework` · `LBL`. Sửa chiều dài theo thân xe và LiDAR, lấy F9 làm mốc. Kiểm lại độ ôm và chạy lại luật trên nhãn đã sửa. |
+| cam01 · track 3, F10–19 · `LBL` | Hộp dài từ 4,35 lên 5,44 m (+25%). Khi thử chiều dài cũ, số điểm LiDAR trong hộp giữ nguyên ở 10/10 frame cuối. | Sửa chiều dài theo thân xe và cụm điểm, lấy F9 làm mốc. Kiểm tra độ ôm và chạy lại luật `size_drift` trên nhãn đã sửa của 01. |
+| cam03 · F8–19 · `SNS` | Ngoại chuẩn đổi 0,90° ở F8. Khi thử ngoại chuẩn F7, sai số trung vị trên 85 cặp giảm từ 19,00 xuống 2,53 px. | Rà lại ngoại chuẩn từ F8. Kiểm tra hình chiếu ở F7, F8, F19 và xác nhận sai lệch dưới 0,5° trong ít nhất 3 frame liên tiếp. |
 
-Quang giữ `Hold` cho cam05 của 01 đến khi kiểm lại hình chiếu sau khi sửa track 3 dùng chung. Các sequence 02–05 đều đang `Hold` trên ba camera mỗi sequence.
+### Điều kiện xem xét lại 13 dòng Hold
 
-| Sequence | Điều kiện xem xét lại |
-|---|---|
-| 02 | Kiểm mẫu xe đỗ và xe chạy trên từng camera, đối chiếu sai số tâm. |
-| 03 | Cập nhật QC6 theo bốn cờ đã xác nhận. Kiểm tra hướng thật của track 2, sửa liên kết ID 4 và 6 từ F12, đối chiếu timestamp cam05. |
-| 04 | QC6 ghi hai cờ xác nhận tại cam01. Chốt nguyên nhân và phương án sửa track 5, kiểm tra che khuất trước khi xử lý track 90. |
-| 05 | Kiểm tra cam01 ở F12–19 và nhãn 3D của track 3, 8 ở F14–15 theo mục 3. |
-
-### Ba dòng QC cho Quang
-
-[Đề xuất QC6 của Nam cho sequence 05](../../ket-qua/qc6_seq05.csv) thay ba dòng 05 trong phiếu của Quang theo khóa `seq, cam`, giữ tổng 15 dòng. Cả ba camera tạm giữ `Hold`, với `sync_signature=chua_kiem` và nguyên nhân gốc để trống. Hai cột đếm cờ đúng và sai đều bằng 0 vì chưa có kết luận.
-
-- **cam01** ghi F12 là mốc bộ luật báo cờ. Mở lại sau khi loại trừ lệch ngoại chuẩn hoặc sửa và kiểm lại hình chiếu xe đỗ cùng xe chạy.
-- **cam03 và cam05** không có cờ riêng. Hai góc nhìn hỗ trợ kiểm tra ID khi xe bị che khuất. Cần xác minh nhãn dùng chung và hình chiếu trước khi mở lại. Mỗi cờ tốc độ chỉ được đếm một lần khi có kết luận.
+- **01 · cam05.** Kiểm tra lại hình chiếu sau khi sửa hộp 3D dùng chung của track 3.
+- **02 · cả ba camera.** Đối chiếu mẫu xe đỗ và xe chạy trên từng camera với sai lệch tâm đã đo. Nhật ký chưa ghi nhận lượt xem nào của 02.
+- **03 · cam01 và cam03.** Ba cờ nhãn `LBL` thuộc cam01 gồm đảo hướng track 2 ở F6–9 và hai cờ tốc độ của track 4, 6 ở F11–12. Xác định hướng đúng của track 2, sửa liên kết ID từ F12 và kiểm tra hình chiếu trên cam03. Hai cờ tốc độ tương ứng với một lần đổi ID.
+- **03 · cam05.** Chênh lệch giữa xe chạy và xe đỗ vượt 6 px trong 10/10 frame F0–9. Nhóm đã xác nhận cờ `moving_only`. Cần đối chiếu thời điểm ghi hình và cách ghép detection để xác định mã nguyên nhân `SNS` hoặc `PRC`.
+- **04 · cả ba camera.** Quang xác nhận hai cờ trên cam01. Chốt nguyên nhân và cách sửa hộp dài 9,50 m của track 5. Với track 90, dùng cam03 để đối chiếu và kiểm tra che khuất trên cam05 trước khi kết luận hộp ma.
+- **05 · cả ba camera.** QC6 đã ghi mốc báo cờ F12 trên cam01. So xe đỗ với xe chạy ở F11, F12 và F19. Dùng cam03 để kiểm tra ID và tâm hộp của track 3 và 8 ở F14–15, chuyển sang cam05 nếu bị che. Giữ `sync_signature=chua_kiem` và để trống nguyên nhân gốc cho đến khi đủ bằng chứng.
 
 ## 5. Nội dung slide 1 do Nam chuẩn bị
 
