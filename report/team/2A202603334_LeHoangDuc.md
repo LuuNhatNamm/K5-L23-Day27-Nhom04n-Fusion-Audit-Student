@@ -23,8 +23,6 @@ median_residual_px nằm trong 1,4–4,6 px, dưới mức 9 px tương ứng 0,
 ## Cờ đã tận mắt xem
 Seq02 có 0 cờ. 
 
-## Một lần đổi ý vì số mới
-Chưa có
 
 ## Phân biệt hai lỗi cảm biến
 Lệch calibration làm xe đỗ và xe chạy lệch như nhau trên cùng camera, từ một frame F
