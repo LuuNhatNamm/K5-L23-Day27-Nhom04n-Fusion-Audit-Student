@@ -1,0 +1,2 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_03,6,2,cam01,P3,Kiểm yaw_flip ID 2,Ảnh không phân biệt được đầu xe. Nhãn CVAT đổi từ -180° sang 0° tại f6 và về -180° tại f10. Chưa xác định hướng thật.

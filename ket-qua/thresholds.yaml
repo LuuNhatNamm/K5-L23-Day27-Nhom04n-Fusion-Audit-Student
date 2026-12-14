@@ -1,0 +1,14 @@
+# Nhóm 04n · 41 track trong 4 bảng track_health_01..04.csv.
+# Số theo frame lấy từ load_context(), residuals() và cách đếm điểm của no_support trên 01–04.
+calib_deg: 0.5          # lý do: tiêu chí lô cố định, tương đương khoảng 8,73 px ở tiêu cự 1000 px.
+calib_min_frames: 3     # lý do: 228/240 cặp camera–frame ở mức ≤ 0,379°, 12 cặp còn lại tạo một đoạn liên tiếp trên 1°. Chọn 3 để loại các đỉnh lẻ dài 1–2 frame nhưng vẫn bắt đoạn này.
+moving_px: 6.0          # lý do: 230/240 chênh lệch trung vị chạy trừ đỗ ≤ 5,82 px. 10 giá trị còn lại từ 6,28 px và kéo dài liên tiếp, chọn 6 px giữa hai nhóm.
+moving_speed_ms: 1.0    # lý do: 25/41 track có tốc độ trung vị ≤ 0,75 m/s, 16 track còn lại từ 6,77 m/s. Ngưỡng 1 m/s bỏ qua dao động nhỏ của tâm.
+size_cv: 0.05           # lý do: 40/41 track có CV ≤ 0,0210, riêng 01/3 đạt 0,1111. Luật so từng chiều với 3 quan sát đầu, 2 × 0,05 = 10% vẫn bắt mức tăng 25%.
+yaw_jump_deg: 120       # lý do: 40/41 track có bước yaw tối đa 0°, riêng 03/2 đạt 180°. Ngưỡng 120° ưu tiên các lần đảo hướng lớn.
+v_max_car_ms: 50        # lý do: 765/767 bước dịch tâm có tốc độ ≤ 14,07 m/s, hai bước ở 03/4 và 03/6 vượt 84 m/s. Chọn 50 m/s trong khoảng trống giữa hai nhóm.
+no_support_frames: 3    # lý do: 800/808 hộp có ít nhất 336 điểm sau lọc nền, 8 hộp còn lại ở 04/90 đều có 0 điểm liên tiếp. Yêu cầu 3 frame để bỏ qua thiếu điểm thoáng qua.
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
