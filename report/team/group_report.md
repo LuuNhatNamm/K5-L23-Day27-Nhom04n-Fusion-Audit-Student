@@ -26,9 +26,11 @@ Theo sáu luật, `calib_step`, `moving_only`, `size_plausible` và `no_support`
 
 ### Quỹ xem ảnh
 
-[Nhật ký của Thủy](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/99b3e2dfbe5a1a37400977850d6d074569fe8d76/ket-qua/audit_log.csv#L2-L15) có **14 lượt khác nhau** theo bộ `seq, frame, cam`, còn **16 lượt**. Mỗi sequence dùng tối đa 5/10 lượt. Track 4 của 01 đã dùng đủ 3/3 lượt. F0 của T1 được miễn.
+[Nhật ký tổng hợp](../../ket-qua/audit_log.csv) có **14/30 lượt** khác nhau theo bộ `seq, frame, cam`. Mỗi sequence dùng tối đa 5/10 lượt. Track 4 của 01 đã dùng đủ 3/3 lượt. F0 của T1 được miễn. Nhóm còn 16 lượt, trong đó tối đa 10 lượt cho 05. Nhật ký hiện chưa ghi lượt nào của 05.
 
-[Nhật ký của Đức](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/695d5b417293f09f668f23a17b1de178253627dd/ket-qua/audit_log.csv) đã khớp cả 14 lượt với bản của Thủy. Hai dòng cuối của cả hai bản vẫn ghi lỗi WebGL cho cam01 của 04. [Quang đã xác nhận trực tiếp trên CVAT](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/096d3afb121ba186ee7c166fdc7ccc821fae3c2d/ket-qua/audit_log.csv#L2-L3) tại F10 và F7. Khi chốt nhật ký, cập nhật nhận xét của hai dòng này và giữ tổng 14 lượt. Chưa có lượt nào của 05 trong nhật ký. Quỹ còn 16 lượt, trong đó tối đa 10 lượt cho 05 và 3 lượt mỗi track.
+Bản tổng hợp giữ nguyên 14 lượt do [Thủy ghi nhận](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/99b3e2dfbe5a1a37400977850d6d074569fe8d76/ket-qua/audit_log.csv#L2-L15) và cập nhật hai nhận xét ở dòng 14–15 theo [xác nhận trực tiếp của Quang trên CVAT](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/096d3afb121ba186ee7c166fdc7ccc821fae3c2d/ket-qua/audit_log.csv#L2-L3). Việc xem lại hai ảnh ở F10 và F7 của 04 không phát sinh lượt mới.
+
+**Giới hạn bằng chứng.** [Thủy ghi nhận đã dùng AI với ảnh của 03 và 04 rồi tự kiểm lại](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/99b3e2dfbe5a1a37400977850d6d074569fe8d76/report/team/2A202604042_TranHuuThuy.md#L39). [Quy định lab](../../RULES.md#L10) chỉ cho dùng AI với số liệu và mã nguồn khi coach cho phép. Nhóm cần báo coach về các lượt liên quan. [Báo cáo kiểm định](../../ket-qua/check_report.md) dẫn từng cờ về dòng nhật ký tương ứng.
 
 ### Kiểm chéo dấu hiệu cảm biến và lỗi nhãn
 
