@@ -2,7 +2,7 @@
 
 ## Kết quả kiểm định trên 01–04
 
-**P1 xác nhận đúng 2/2 cờ của sequence 01 trên CVAT.** Trong 8 cờ trên 41 track, còn 6 cờ ở 03 và 04 chưa có kết luận. Precision chỉ tính trên các cờ đã xem và phân định được. Dấu “—” biểu thị chưa đánh giá.
+
 
 | Luật / cờ | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision | Nguồn và phạm vi cần kiểm |
 |---|---|---:|---:|---:|---:|---|---|
