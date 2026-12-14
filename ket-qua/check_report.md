@@ -2,19 +2,26 @@
 
 ## Kết quả kiểm định trên 01–04
 
-**P1 xác nhận đúng 2/2 cờ của sequence 01 trên CVAT.** Trong 8 cờ trên 41 track, còn 6 cờ ở 03 và 04 chưa có kết luận. Precision chỉ tính trên các cờ đã xem và phân định được. Dấu “—” biểu thị chưa đánh giá.
+**P1 xác nhận đúng 2/2 cờ của sequence 01 trên CVAT.** Bảng dưới tính precision trên các cờ đã phân định trực tiếp bằng CVAT. Thủy đã ghi nhận 4 cờ của 03 nhưng chưa chốt. Quang đánh dấu đúng 2 cờ của 04 bằng phép chiếu cục bộ. Hai nhóm này được trình bày riêng bên dưới.
 
-| Luật / cờ | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision | Nguồn và phạm vi cần kiểm |
+| Luật / cờ | Sequence | Cờ báo | Đã chốt trên CVAT | Đúng | Sai | Precision | Nguồn và phạm vi cần kiểm |
 |---|---|---:|---:|---:|---:|---|---|
 | calib_step | 01 | 1 | 1 | 1 | 0 | 1/1 | flags_01.csv dòng 2 · cam03, F8–19, 1,10° · P1 xem F7, F8, F19 |
 | moving_only | 03 | 1 | 0 | — | — | — | flags_03.csv dòng 2 · cam05, F0–9, chênh 9,7 px |
 | size_plausible | 04 | 1 | 0 | — | — | — | flags_04.csv dòng 2 · track 5, F0–19, dài 9,50 m |
-| size_drift | 01, 03 | 2 | 1 | 1 | 0 | 1/1 | flags_01.csv dòng 3 · track 3, F10–19, +25% · P1 xem F9, F10. flags_03.csv dòng 3 · yaw_flip track 2, F6–9, 180° chưa xem |
+| size_drift | 01, 03 | 2 | 1 | 1 | 0 | 1/1 | flags_01.csv dòng 3 · track 3, F10–19, +25% · P1 xem F9, F10. flags_03.csv dòng 3 · yaw_flip track 2, F6–9, 180° chưa rõ hướng |
 | implied_speed | 03 | 2 | 0 | — | — | — | flags_03.csv dòng 4–5 · track 4 và 6, F11–12, cùng xấp xỉ 84 m/s |
 | no_support | 04 | 1 | 0 | — | — | — | flags_04.csv dòng 3 · track 90, F4–11, 0 điểm sau lọc nền trong cả 8 frame |
-| **Tổng** | **01–04** | **8** | **2** | **2** | **0** | **2/2** | **6 cờ còn chờ kiểm** |
+| **Tổng** | **01–04** | **8** | **2** | **2** | **0** | **2/2** | **4 chưa chốt, 2 kiểm ngoài CVAT** |
 
 Sáu luật sinh bảy loại cờ vì `size_drift` cũng xét đảo hướng. Mỗi luật báo ít hơn 3 cờ nên mẫu cần kiểm gồm cả 8 cờ. Hai cờ tốc độ có thể liên quan tới một lần đổi ID. Tách số cờ với số sự cố khi ra quyết định.
+
+## Đối chiếu các nhánh trước khi khóa
+
+- [Thủy, dòng 2–4](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/a1cc02378f6939d531943e449b3da4822ece33d6/ket-qua/audit_log.csv#L2-L4) ghi F6 của 03. Track 2 chưa rõ đầu xe. Trên cam05, track 7 lệch 9,69 px và track 3 lệch 1,24 px. Trên cam03, trung vị xe chạy 2,47 px gần với xe đỗ 2,83 px. Cần kiểm lại ID trước khi kết luận đồng bộ.
+- [Thủy, dòng 10–13](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/a1cc02378f6939d531943e449b3da4822ece33d6/ket-qua/audit_log.csv#L10-L13) ghi hai lượt kiểm tốc độ của 03 và hai lượt F5 của 04. Hai ảnh tại F5 thuộc hai camera khác nhau. Track 5 giữ nguyên số điểm khi thử rút hộp từ 9,50 xuống 5,00 m trong 20/20 frame. Track 90 không có điểm sau lọc nền trong F4–11.
+- [Quang, dòng 2–3](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/d5905d4085bf8b3c84709e54d585eedd4d57bf78/ket-qua/audit_log.csv#L2-L3) kiểm tra 04 trên cam01 tại F10 và F7. [Bảng cờ của Quang](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/d5905d4085bf8b3c84709e54d585eedd4d57bf78/ket-qua/flags_04.csv) ghi `yes/yes` cho cả hai, tương ứng `size_plausible` 1/1 và `no_support` 1/1 ngoài CVAT. Cần xác nhận lại trên CVAT sau khi khắc phục WebGL.
+- Tổng hợp theo các tệp cờ trên hai nhánh cho 4/4 cờ được đánh dấu đúng, gồm 2/2 trên CVAT và 2/2 ngoài CVAT. Bốn cờ 03 vẫn để trống. Hai nhật ký có 14 lượt khác nhau, gồm 5 lượt của 01, 5 của 03 và 4 của 04. Còn 16 lượt trong quỹ chung.
 
 ## Năm lượt của P1 trên CVAT · task 86, job 88
 
@@ -26,7 +33,7 @@ Sáu luật sinh bảy loại cờ vì `size_drift` cũng xét đảo hướng. 
 | 01 | 9 | 3 | cam01 | Kiểm chiều dài trước bước tăng | Hộp vừa với thân xe. |
 | 01 | 10 | 3 | cam01 | Kiểm bước tăng 25% | Hộp dài thừa so với thân xe. |
 
-P1 báo 5/10 lượt của sequence 01. Track 4 dùng đủ 3/3 lượt, track 3 dùng 2/3. F0 thuộc T1 được miễn. Thủy đối chiếu theo bộ `seq, frame, cam` khi nhập 5 dòng vào [nhật ký chung](audit_log.csv). Khoảng F8–19 và F10–19 dựa trên dữ liệu từng frame. P1 xác nhận trực quan tại năm mốc trong bảng.
+P1 báo 5/10 lượt của sequence 01. Track 4 dùng đủ 3/3 lượt, track 3 dùng 2/3. F0 thuộc T1 được miễn. Thủy đã ghi đủ [5 lượt của P1](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/a1cc02378f6939d531943e449b3da4822ece33d6/ket-qua/audit_log.csv#L5-L9). Khoảng F8–19 và F10–19 dựa trên dữ liệu từng frame. P1 xác nhận trực quan tại năm mốc trong bảng.
 
 ## Phân biệt lệch calibration và lệch đồng bộ
 
@@ -64,7 +71,7 @@ Mỗi lần thử chỉ thay một thông số trong bộ nhớ, giữ cố đ�
 
 Trên cam03, trung vị sai số giảm ở cả 12 frame. Nếu ghép lại theo tâm gần nhất sau khi đổi ngoại chuẩn, 9/85 cặp sẽ đổi detection. Kết quả phụ thuộc cách ghép và chỉ hỗ trợ chẩn đoán vì lab không có nhãn chuẩn. Dữ liệu gốc được giữ nguyên.
 
-**Kiểm chéo 03 cho Thủy.** Từ F11 sang F12, giữ nguyên ID thì tâm của track 4 và 6 dịch lần lượt 8,446 và 8,444 m trong 0,1 giây. Ghép chéo 4 → 6 và 6 → 4 thì khoảng cách chỉ còn 0,099 và 0,061 m. Hai cờ tốc độ có thể đến từ một lần đổi ID. Cần đối chiếu vị trí hai xe ở F11 và F12 trước khi chấm từng cờ.
+**Kiểm chéo 03 cho Thủy.** Từ F11 sang F12, giữ nguyên ID thì tâm của track 4 và 6 dịch lần lượt 8,446 và 8,444 m trong 0,1 giây. Ghép chéo 4 → 6 và 6 → 4 thì khoảng cách chỉ còn 0,099 và 0,061 m. Hai cờ tốc độ có thể đến từ một lần đổi ID. Nhật ký F11 và F12 của Thủy cho thấy ID tại hai vị trí đổi chỗ. Hai xe bị che một phần nên vẫn cần xác nhận danh tính trước khi chấm từng cờ.
 
 ## Sequence không có cờ và lựa chọn ngưỡng
 
@@ -72,4 +79,4 @@ Trên cam03, trung vị sai số giảm ở cả 12 frame. Nếu ghép lại the
 
 ## Cách kiểm lại
 
-AI hỗ trợ tính thống kê từ dữ liệu số, kiểm mã và soạn báo cáo. Nhóm không cung cấp ảnh cho AI. Nam đối chiếu hai cờ với năm ảnh trên CVAT. Trước khi khóa, nhóm cần đối soát số cờ đã xem với `checked`, `correct` và nhật ký do Thủy tổng hợp.
+AI hỗ trợ tính thống kê từ dữ liệu số, kiểm mã và soạn báo cáo. Phần kiểm chéo của Nam chỉ dùng số liệu và mã nguồn. Bốn dòng 10–13 trong nhật ký Thủy có ghi “AI hỗ trợ”. Cần làm rõ phạm vi hỗ trợ theo [quy định của lab](../RULES.md) trước khi chốt. Nam đối chiếu hai cờ với năm ảnh trên CVAT. Trước khi khóa, nhóm cần đối soát số cờ đã xem với `checked`, `correct` và nhật ký do Thủy tổng hợp.

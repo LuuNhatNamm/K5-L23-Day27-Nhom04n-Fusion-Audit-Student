@@ -14,13 +14,13 @@
 - Trên cam03 của sequence 01, tôi thấy hai hình chiếu khớp xe ở F7, cùng lệch trái ở F8 và vẫn lệch ở F19. Cờ `calib_step` đúng. Tôi đề xuất rà lại ngoại chuẩn cam03 trong F8–19, mã `SNS`.
 - Trên cam01, hộp của track 3 vừa xe ở F9 nhưng dài thừa ở F10. Chiều dài tăng từ 4,35 lên 5,44 m. Khi thử chiều dài cũ, cả 10 frame F10–19 đều giữ nguyên số điểm LiDAR trong hộp sau lọc nền. Cờ `size_drift` đúng. Tôi đề xuất sửa chiều dài riêng track 3 ở F10–19, mã `LBL`.
 - Khi chỉ xét xe chạy lệch trái 18,29 px ở F8, tôi còn cân nhắc lệch đồng bộ. Sau khi đối chiếu xe đỗ cũng lệch trái 18,88 px và ngoại chuẩn thay đổi 0,90° ngay giữa F7 và F8, tôi chọn nguyên nhân calibration. Dấu hiệu tôi tin nhất là hai nhóm xe cùng lệch theo một hướng từ cùng một mốc. Lệch thời gian thường ảnh hưởng rõ hơn tới xe chạy.
-- Kiểm chéo số liệu của Thủy ở sequence 03 cho thấy hai track 4 và 6 cùng nhảy khoảng 8,44 m trong 0,1 giây. Khi thử ghép chéo hai ID ở F12, cả hai khoảng cách đều dưới 0,10 m. Cần xác nhận giả thuyết đổi ID trên CVAT.
+- Kiểm chéo số liệu của Thủy ở sequence 03 cho thấy hai track 4 và 6 cùng nhảy khoảng 8,44 m trong 0,1 giây. Khi thử ghép chéo hai ID ở F12, cả hai khoảng cách đều dưới 0,10 m. [Quan sát F11–12 của Thủy](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/a1cc02378f6939d531943e449b3da4822ece33d6/ket-qua/audit_log.csv#L10-L11) cho thấy hai ID đổi vị trí. Hai xe bị che một phần nên cần xác nhận lại trên CVAT.
 
 ## 3. Bằng chứng
 
 - [TEAM.md](../../TEAM.md) ghi nhận T1 của Nam trên Job 88.
 - [track_health_01.csv](../../ket-qua/track_health_01.csv) dòng 4 ghi CV của track 3. [thresholds.yaml](../../ket-qua/thresholds.yaml) ghi cách chọn `size_cv` và ngưỡng cần thiết cho 6 luật.
-- [flags_01.csv](../../ket-qua/flags_01.csv) dòng 2–3 ghi hai cờ đúng. [check_report.md](../../ket-qua/check_report.md) ghi năm lượt T3 của P1 cùng các số đo trước và sau khi thử thay từng thông số. Thủy tổng hợp các lượt vào [audit_log.csv](../../ket-qua/audit_log.csv) theo mã P1, sequence 01, track 4 và 3.
+- [flags_01.csv](../../ket-qua/flags_01.csv) dòng 2–3 ghi hai cờ đúng. [check_report.md](../../ket-qua/check_report.md) ghi năm lượt T3 của P1 cùng các số đo trước và sau khi thử thay từng thông số. Thủy đã ghi đủ [năm lượt của P1](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/a1cc02378f6939d531943e449b3da4822ece33d6/ket-qua/audit_log.csv#L5-L9). Tôi đối chiếu hai nhật ký theo sequence, frame và camera, ghi 14 lượt khác nhau cùng điều kiện mở lại từng phạm vi trong [báo cáo nhóm](group_report.md).
 
 ## 4. Exit ticket (3 câu)
 
