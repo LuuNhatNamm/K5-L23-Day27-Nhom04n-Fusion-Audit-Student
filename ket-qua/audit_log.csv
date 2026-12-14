@@ -1,0 +1,13 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_03,6,2,cam01,P3,Kiểm yaw_flip ID 2,Ảnh không phân biệt được đầu xe. Nhãn CVAT đổi từ -180° sang 0° tại f6 và về -180° tại f10. Chưa xác định hướng thật.
+sequence_03,6,7,cam03,P3,"Camera hiển thị cùng frame 6, dùng đối chiếu moving_only","Không xác định ID bằng màu. Đo từ script cho ID 7 lệch 2,33 px. Trung vị chạy 2,47 px và đỗ 2,83 px."
+sequence_03,6,7,cam05,P3,Kiểm moving_only với ID 7 và ID 3,"Ảnh thu nhỏ khó phân biệt ID. Script đo ID 7 lệch 9,69 px và ID 3 lệch 1,24 px. Chênh trung vị hai nhóm 6,28 px, nghi lệch đồng bộ."
+sequence_01,7,4,cam03,P1,Trước calib_step,"Hai hình chiếu khớp xe. Độ lệch tâm ID 4 là 1,19 px."
+sequence_01,8,4,cam03,P1,Kiểm mốc calib_step,"Xe đỗ và xe chạy cùng lệch trái. Độ lệch tâm ID 4 là 18,97 px, ID 8 là 18,30 px."
+sequence_01,19,4,cam03,P1,Kiểm cuối đoạn calib_step,"Cả hai vẫn lệch trái. Độ lệch tâm ID 4 là 18,56 px và ID 7 là 22,45 px."
+sequence_01,9,3,cam01,P1,Trước size_drift,"Hộp vừa thân xe. Chiều dài 4,35 m."
+sequence_01,10,3,cam01,P1,Kiểm size_drift,"Hộp dài thừa. Chiều dài tăng 25% lên 5,44 m."
+sequence_03,11,4,cam01,P3,"Kiểm implied_speed ID 4 và 6 trên ảnh gốc, AI hỗ trợ","Hai khối xanh bị che một phần. Nhãn ID 4 ở x=23,03 m, ID 6 ở x=31,54 m."
+sequence_03,12,6,cam01,P3,"Kiểm implied_speed ID 4 và 6 trên ảnh gốc, AI hỗ trợ","Hai khối vẫn gần vị trí cũ. Nhãn ID 6 ở x=23,09 m, ID 4 ở x=31,48 m. Kích thước cũng đổi theo vị trí, nghi đổi ID."
+sequence_04,5,5,cam01,P3,"size_plausible F0–19, kiểm chiều dài Car, AI hỗ trợ","F5 vùng chiếu chồng xe khác, khó tách loại xe. Hộp 9,50 m và thử 5,00 m cùng chứa 375 điểm sau lọc nền. Số điểm giữ nguyên ở 20/20 frame. Nghi hộp dài thừa."
+sequence_04,5,90,cam05,P3,"no_support F4–11, kiểm che khuất ở khoảng 24 m, AI hỗ trợ","F5 vùng giữa hình chiếu trống, hai rìa chồng xe khác. Không có điểm sau lọc nền trong 8/8 frame. Nghi hộp ma, cần P4 đối chiếu."
