@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,chua_kiem,1,0,LBL,Rework,Sửa track 3 từ F10–19; kiểm lại chiều dài cuboid và chạy lại luật size_drift.
+sequence_01,cam03,F8,khong,1,0,SNS,Rework,Rà calibration từ F8; chiếu kiểm F7 F8 F19 và xác nhận độ lệch dưới 0.5° trong ít nhất 3 frame.
+sequence_01,cam05,,chua_kiem,0,0,,Hold,Kiểm hình chiếu sau khi sửa track 3 dùng chung rồi mới chốt camera này.
+sequence_02,cam01,,chua_kiem,0,0,,Hold,Không có cờ nhưng chưa có lượt CVAT; kiểm mẫu xe đỗ/chạy và xác nhận residual trước khi Release.
+sequence_02,cam03,,chua_kiem,0,0,,Hold,Không có cờ nhưng chưa có lượt CVAT; kiểm mẫu xe đỗ/chạy và xác nhận residual trước khi Release.
+sequence_02,cam05,,chua_kiem,0,0,,Hold,Không có cờ nhưng chưa có lượt CVAT; kiểm mẫu xe đỗ/chạy và xác nhận residual trước khi Release.
+sequence_03,cam01,,chua_kiem,3,0,LBL,Hold,"Theo tổng hợp nhánh LuuNam, đã xác nhận yaw_flip track 2 và implied_speed tracks 4/6; hai cờ tốc độ cùng chỉ một lần đổi ID tại F12. Cần xác định hướng nhãn đúng và sửa liên kết ID."
+sequence_03,cam03,,chua_kiem,0,0,,Hold,"Không có cờ riêng cho cam03; không đếm lại các cờ nhãn dùng chung. Chỉ dùng để đối chiếu hình chiếu khi kiểm sửa track 2/4/6."
+sequence_03,cam05,,chua_kiem,1,0,,Hold,"Theo tổng hợp nhánh LuuNam, moving_only F0–9 đã xác nhận; độ lệch chạy–đỗ vượt 6 px trong 10/10 frame. Kiểm timestamp/ghép detection trước khi chốt SNS hay PRC."
+sequence_04,cam01,,chua_kiem,2,0,,Hold,"P4 xác nhận đã kiểm tra trực tiếp trên CVAT hai cờ: size_plausible track 5 và no_support track 90. Giữ Hold đến khi chốt nguyên nhân gốc và hành động sửa."
+sequence_04,cam03,,chua_kiem,0,0,,Hold,Không có xác nhận cờ riêng cho cam03; track 90 thiếu residual camera.
+sequence_04,cam05,,chua_kiem,0,0,,Hold,"Không có xác nhận cờ riêng cho cam05; branch duc ghi nhận vùng chiếu track 90 bị che một phần, cần đánh giá che khuất trước khi xử lý."
+sequence_05,cam01,F12,chua_kiem,0,0,,Hold,"Cờ calib_step cam01 F12–19 = 0.75°; chưa xác nhận. So hình chiếu xe đỗ và xe chạy tại F11, F12, F19 trước khi phân biệt ngoại chuẩn với đồng bộ."
+sequence_05,cam03,,chua_kiem,0,0,,Hold,"Không có cờ riêng cho cam03. Dùng góc nhìn này để đối chiếu track 3/8 tại F14–15; chưa xác nhận hai cờ implied_speed."
+sequence_05,cam05,,chua_kiem,0,0,,Hold,"Không có cờ riêng cho cam05. Dùng góc nhìn này nếu xe bị che ở cam03; chưa xác nhận hai cờ implied_speed."
