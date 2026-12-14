@@ -10,7 +10,7 @@
 - Tạo 4 bảng track_health (01–04) và chia cho từng người.
 - Đọc bảng seq02, gửi Nam đề xuất ngưỡng kèm số.
 - Chạy bộ luật tạo flags_01..04 bằng thresholds.yaml của Nam.
-- khóa tag lock-d27, chạy seq05 một lần, push bản nộp
+- khóa tag lock-d27, chạy seq05 một lần, push bản nộp, **tuy nhiên khi khóa tag log k để ý đã up bản audit_log trước khi save nên bị lỗi, đã up lại ở nhánh của mình**
 
 ## Ngưỡng đã đề xuất (kèm số)
 Bảng health seq02 có 10 track, đủ 20 frame. speed_ms tách hai nhóm: 6 track 0,41–0,57 m/s
