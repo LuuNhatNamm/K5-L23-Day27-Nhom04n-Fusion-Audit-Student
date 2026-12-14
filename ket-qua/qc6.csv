@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,chua_kiem,1,0,LBL,Rework,Sửa track 3 từ F10–19; kiểm lại chiều dài cuboid và chạy lại luật size_drift.
+sequence_01,cam03,F8,khong,1,0,SNS,Rework,Rà calibration từ F8; chiếu kiểm F7 F8 F19 và xác nhận độ lệch dưới 0.5° trong ít nhất 3 frame.
+sequence_01,cam05,,chua_kiem,0,0,,Hold,Kiểm hình chiếu sau khi sửa track 3 dùng chung rồi mới chốt camera này.
+sequence_02,cam01,,chua_kiem,0,0,,Hold,Không có cờ nhưng chưa có lượt CVAT; kiểm mẫu xe đỗ/chạy và xác nhận residual trước khi Release.
+sequence_02,cam03,,chua_kiem,0,0,,Hold,Không có cờ nhưng chưa có lượt CVAT; kiểm mẫu xe đỗ/chạy và xác nhận residual trước khi Release.
+sequence_02,cam05,,chua_kiem,0,0,,Hold,Không có cờ nhưng chưa có lượt CVAT; kiểm mẫu xe đỗ/chạy và xác nhận residual trước khi Release.
+sequence_03,cam01,,chua_kiem,0,0,,Hold,Kiểm các bất thường track 2 F6–9 và track 4/6 F11–12 trên CVAT trước khi kết luận.
+sequence_03,cam03,,chua_kiem,0,0,,Hold,Kiểm các bất thường track 2 F6–9 và track 4/6 F11–12 trên CVAT trước khi kết luận.
+sequence_03,cam05,,chua_kiem,0,0,,Hold,Kiểm cờ moving_only F0–9 và xác minh hướng lệch xe chạy so với xe đỗ.
+sequence_04,cam01,,chua_kiem,0,0,,Hold,Kiểm cờ size_plausible track 5 và no_support track 90 bằng CVAT/point cloud; chưa có xác nhận trực quan.
+sequence_04,cam03,,chua_kiem,0,0,,Hold,Kiểm hai cờ toàn sequence; track 90 thiếu residual camera nên chọn camera thấy xe rõ trước khi xác nhận.
+sequence_04,cam05,,chua_kiem,0,0,,Hold,Kiểm hai cờ toàn sequence; track 90 thiếu residual camera nên chọn camera thấy xe rõ trước khi xác nhận.
+sequence_05,cam01,,chua_kiem,0,0,,Hold,Chưa có gói holdout và chưa chạy sau lock-d27; không suy luận từ sequence 01–04.
+sequence_05,cam03,,chua_kiem,0,0,,Hold,Chưa có gói holdout và chưa chạy sau lock-d27; không suy luận từ sequence 01–04.
+sequence_05,cam05,,chua_kiem,0,0,,Hold,Chưa có gói holdout và chưa chạy sau lock-d27; không suy luận từ sequence 01–04.

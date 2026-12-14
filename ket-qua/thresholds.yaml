@@ -1,0 +1,13 @@
+# Consolidated threshold proposal from the 41 tracks on branches LuuNam, Duc, and Thuy.
+calib_deg: 0.5          # lý do: tiêu chí lô cố định, tương đương khoảng 8,73 px ở tiêu cự 1000 px.
+calib_min_frames: 3     # lý do: 228/240 cặp camera–frame ở mức ≤ 0,379°, 12 cặp còn lại tạo đoạn liên tiếp trên 1°.
+moving_px: 6.0          # lý do: 230/240 chênh lệch trung vị chạy trừ đỗ ≤ 5,82 px; 10 giá trị còn lại từ 6,28 px.
+moving_speed_ms: 1.0    # lý do: 25/41 track có tốc độ ≤ 0,75 m/s, 16 track còn lại từ 6,77 m/s.
+size_cv: 0.05           # lý do: 40/41 track có CV ≤ 0,0210; riêng 01/3 đạt 0,1111, lỗi tăng kích thước 25%.
+yaw_jump_deg: 120       # lý do: 40/41 track có bước yaw tối đa 0°, riêng 03/2 đạt 180°.
+v_max_car_ms: 50        # lý do: 765/767 bước có tốc độ ≤ 14,07 m/s; hai bước 03/4 và 03/6 vượt 84 m/s.
+no_support_frames: 3    # lý do: 800/808 hộp có ít nhất 336 điểm; 8 hộp 04/90 liên tiếp có 0 điểm.
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
