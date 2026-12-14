@@ -42,7 +42,11 @@ Trên cam03 của sequence 01, trước F8, trung vị độ lệch của xe đ�
 
 ## 3. Sequence 05 có ba cờ cần kiểm tra
 
-[Đức công bố kết quả tại commit `695d5b4`](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/695d5b417293f09f668f23a17b1de178253627dd/ket-qua/flags_holdout.csv#L2-L4). Tệp ngưỡng tại commit này trùng khớp với [bản khóa `lock-d27`](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/bee4de472cf24763dba309b6142f36133ecd0ac0/ket-qua/thresholds.yaml) ở commit `bee4de4`. Nhật ký tại mốc khóa có 1 lượt. Nhóm đã bổ sung nhật ký lên 14 lượt sau mốc này.
+> **Ghi chú về mốc khóa `lock-d27`**
+>
+> Khi khóa ngưỡng tại commit `bee4de4`, nhóm chưa tổng hợp đầy đủ nhật ký kiểm tra. [Nhật ký tại mốc khóa](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/bee4de472cf24763dba309b6142f36133ecd0ac0/ket-qua/audit_log.csv) chỉ ghi 1 lượt. Sau đó, nhóm đã tổng hợp đủ [14 lượt kiểm tra của các thành viên](../../ket-qua/audit_log.csv). Nhóm giữ nguyên tag và toàn bộ [ngưỡng đã khóa](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/bee4de472cf24763dba309b6142f36133ecd0ac0/ket-qua/thresholds.yaml).
+
+Đức công bố [kết quả sequence 05](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/695d5b417293f09f668f23a17b1de178253627dd/ket-qua/flags_holdout.csv#L2-L4) tại commit `695d5b4`. Tệp `thresholds.yaml` ở commit này trùng khớp với bản tại `bee4de4`.
 
 | Dòng CSV | Luật và phạm vi | Giá trị báo cờ | Đối chiếu ngưỡng đã khóa |
 |---|---|---:|---|
