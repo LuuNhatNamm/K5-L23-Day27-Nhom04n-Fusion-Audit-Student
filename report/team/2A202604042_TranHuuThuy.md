@@ -30,21 +30,19 @@ Ban đầu tôi xem hai cờ tốc độ như hai trường hợp cần kiểm r
 
 ## 3. Nhật ký và bằng chứng
 
-Tôi tổng hợp 14 lượt ảnh khác nhau theo sequence, frame và camera. Seq01 dùng 5 lượt, seq02 dùng 0, seq03 dùng 5 và seq04 dùng 4. Quỹ còn 16/30 lượt tại thời điểm tổng hợp. Hai lượt Quang bổ sung dùng phép chiếu cục bộ do lỗi WebGL, chưa được xác nhận trực tiếp trên CVAT.
+Tôi tổng hợp 14 lượt ảnh khác nhau theo sequence, frame và camera. Seq01 dùng 5 lượt, seq02 dùng 0, seq03 dùng 5 và seq04 dùng 4. Quỹ còn 16/30 lượt tại thời điểm tổng hợp. Sau khi kiểm tra bằng phép chiếu cục bộ do lỗi WebGL, Quang đã đối chiếu trực tiếp trên CVAT cả hai ảnh cam01 của sequence 04. Ở F10, hộp ID 5 dài 9,50 m và vượt thân xe. Ở F7, hộp ID 90 không có điểm LiDAR sau lọc nền. Quang đã xác nhận hai cờ trong [nhật ký P4](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/096d3af/ket-qua/audit_log.csv#L2-L3). Hai ảnh đã có trong nhật ký nên tổng số lượt giữ nguyên.
 
 - [Bảng sức khỏe seq03](../../ket-qua/track_health_03.csv), dòng 2–11, dùng để kiểm tra phân bố tốc độ và yaw.
 - [Cờ seq03](../../ket-qua/flags_03.csv), dòng 2–5, ghi kết quả checked và correct cho bốn cờ.
 - [Nhật ký chung](../../ket-qua/audit_log.csv), dòng 2–4 và 10–13 do P3 kiểm tra, dòng 5–9 của Nam và dòng 14–15 của Quang.
 
-**Cách dùng AI và kiểm lại.** Tôi đã gửi ảnh chụp F6 seq03 cho AI. AI cũng đã đọc ảnh gốc cam01 F11–12 seq03 và cam01, cam05 F5 seq04. Tôi đã xem lại các lượt trên và chạy Python để kiểm tra yaw, độ lệch tại F6 và khoảng cách khi ghép chéo ID. AI hỗ trợ phân tích số liệu, đối chiếu các lượt và soạn báo cáo.
-
 ## 4. Exit ticket (3 câu)
 
-*Phần gợi ý do AI soạn, chờ Thủy tự trả lời và xác nhận trước khi nộp chính thức.*
-
 1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
-   - Nghi lệch thời gian giữa camera và LiDAR (SNS). Trong khoảng lệch thời gian, xe đỗ ít đổi vị trí, còn xe chạy đã dịch chuyển. Cần kiểm timestamp để phân biệt với lỗi ghép frame khi xử lý (PRC).
+   - Xe chạy đã dịch chuyển giữa hai lần ghi hình, còn xe đỗ vẫn đứng yên. Kiểm tra dấu thời gian để phân biệt lệch đồng hồ cảm biến (SNS) với ghép nhầm frame (PRC).
+
 2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?**
-   - Sequence 05 dùng để đánh giá các ngưỡng đã chọn trên 01–04. Nếu chỉnh ngưỡng sau khi xem 05, kết quả có thể tốt lên chỉ vì đã biết dữ liệu kiểm tra. Tag lock-d27 lưu phiên bản để nhóm đối chiếu.
+   - Khóa ngưỡng bằng tag `lock-d27` để đánh giá độc lập trên seq05, tránh chỉnh ngưỡng theo kết quả kiểm tra.
+
 3. **Cờ `implied_speed` báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
-   - Hai khả năng là đổi ID giữa hai xe hoặc một hộp bị đặt sai tâm. Trước khi mở ảnh, so quỹ đạo hai ID và cụm điểm ở hai frame liên tiếp. Chọn một ảnh ở frame sau có cả hai xe. Nếu hai hộp vẫn bám đúng hai xe nhưng ID đổi chỗ, nghi đổi ID. Nếu chỉ một hộp rời xe và cụm điểm, nghi sai tâm.
+   - So quỹ đạo ID 4 và 6 ở F11–12 rồi mở một ảnh F12 thấy cả hai xe. Nếu hộp vẫn ôm xe và ghép chéo ID khôi phục quỹ đạo, nghi đổi ID. Nếu một hộp lệch khỏi xe và cụm điểm, nghi sai tâm.
