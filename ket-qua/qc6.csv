@@ -8,7 +8,7 @@ sequence_02,cam05,,chua_kiem,0,0,,Hold,Không có cờ nhưng chưa có lượt 
 sequence_03,cam01,,chua_kiem,0,0,,Hold,Kiểm các bất thường track 2 F6–9 và track 4/6 F11–12 trên CVAT trước khi kết luận.
 sequence_03,cam03,,chua_kiem,0,0,,Hold,Kiểm các bất thường track 2 F6–9 và track 4/6 F11–12 trên CVAT trước khi kết luận.
 sequence_03,cam05,,chua_kiem,0,0,,Hold,Kiểm cờ moving_only F0–9 và xác minh hướng lệch xe chạy so với xe đỗ.
-sequence_04,cam01,,chua_kiem,0,0,,Hold,Kiểm cờ size_plausible track 5 và no_support track 90 bằng CVAT/point cloud; chưa có xác nhận trực quan.
+sequence_04,cam01,,chua_kiem,2,0,,Hold,"P4 xác nhận đã kiểm tra trực tiếp trên CVAT hai cờ: size_plausible track 5 và no_support track 90. Giữ Hold đến khi chốt nguyên nhân gốc và hành động sửa."
 sequence_04,cam03,,chua_kiem,0,0,,Hold,Kiểm hai cờ toàn sequence; track 90 thiếu residual camera nên chọn camera thấy xe rõ trước khi xác nhận.
 sequence_04,cam05,,chua_kiem,0,0,,Hold,Kiểm hai cờ toàn sequence; track 90 thiếu residual camera nên chọn camera thấy xe rõ trước khi xác nhận.
 sequence_05,cam01,,chua_kiem,0,0,,Hold,Chưa có gói holdout và chưa chạy sau lock-d27; không suy luận từ sequence 01–04.

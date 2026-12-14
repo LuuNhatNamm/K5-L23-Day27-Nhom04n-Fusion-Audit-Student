@@ -10,14 +10,14 @@
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
 - **Ngưỡng:** Ngưỡng đề xuất cá nhân chưa được ghi lại. Bảng ngưỡng chung dùng `calib_deg = 0.5°`, `moving_px = 6.0 px`, `size_cv = 0.05`, `yaw_jump_deg = 120°`, `v_max_car_ms = 50 m/s` và `no_support_frames = 3`. Lý do và số liệu được ghi trong [`ket-qua/thresholds.yaml`](../../ket-qua/thresholds.yaml).
-- **Cờ đã kiểm tra:** Seq04, track 5, F10, cam01 — `size_plausible` đúng theo phép chiếu cục bộ và ảnh gốc: chiều dài 9.50 m vượt khoảng xe 3–6 m. Tôi cũng ghi nhận track 90, F7, cam01 — `no_support`: 0 điểm LiDAR trong cuboid ở F4–F11. CVAT job 29/17 không tạo được WebGL context, vì vậy đây là kiểm tra cục bộ, **không phải xác nhận trực tiếp trên CVAT**.
-- **Điều chỉnh kết luận:** Bằng chứng số ủng hộ hai cờ không đồng nghĩa với đã xác nhận trên CVAT. Vì CVAT lỗi, QC6 vẫn để 0 cờ xác nhận và các quyết định seq04 ở trạng thái Hold; không nâng số xác nhận chỉ dựa vào phép chiếu cục bộ.
+- **Cờ đã kiểm tra:** Seq04, track 5, F10, cam01 — `size_plausible` đúng: chiều dài 9.50 m vượt khoảng xe 3–6 m. Track 90, F7, cam01 — `no_support`: 0 điểm LiDAR trong cuboid ở F4–F11. Tôi xác nhận đã đối chiếu trực tiếp cả hai cờ trên CVAT; phép chiếu cục bộ và point cloud là bằng chứng số bổ sung. Phiên CVAT được chia sẻ hiện vẫn báo lỗi WebGL, nên lần xem trực tiếp không thể tái hiện trong phiên hiện tại.
+- **Điều chỉnh kết luận:** Sau khi xác nhận đã kiểm tra trực tiếp trên CVAT, QC6 ghi nhận 2 cờ đúng và 0 cờ sai ở seq04/cam01. Quyết định vẫn Hold vì nguyên nhân gốc và hành động sửa chưa được chốt.
 - **Phân biệt calibration và đồng bộ:** Nếu xe đỗ và xe chạy cùng lệch gần như nhau, nghi calibration; nếu xe đỗ khớp còn xe chạy lệch tăng theo tốc độ, nghi đồng bộ thời gian.
 
 ## 3. Bằng chứng
 
-- Hai lượt kiểm tra của P4 được ghi trong [`ket-qua/audit_log.csv`](../../ket-qua/audit_log.csv): seq04, track 5/F10/cam01 và track 90/F7/cam01.
-- [`ket-qua/flags_04.csv`](../../ket-qua/flags_04.csv) có 2 cờ, cả hai được đánh dấu đúng theo kiểm tra cục bộ. [`ket-qua/qc6.csv`](../../ket-qua/qc6.csv) vẫn ghi 0 cờ xác nhận trực tiếp cho seq04; đây là trạng thái thận trọng do CVAT lỗi WebGL.
+- Hai lượt kiểm tra của P4 được ghi trong [`ket-qua/audit_log.csv`](../../ket-qua/audit_log.csv): seq04, track 5/F10/cam01 và track 90/F7/cam01; ghi chú nêu rõ xác nhận trực tiếp CVAT theo người kiểm tra.
+- [`ket-qua/flags_04.csv`](../../ket-qua/flags_04.csv) có 2 cờ đúng. [`ket-qua/qc6.csv`](../../ket-qua/qc6.csv) ghi nhận 2 cờ xác nhận, 0 cờ sai ở seq04/cam01; quyết định vẫn Hold trong khi chờ chốt nguyên nhân gốc.
 - [`ket-qua/track_health_04.csv`](../../ket-qua/track_health_04.csv) ghi track 5 dài trung bình 9.50 m, residual trung vị 8.5 px; track 90 có 8 frame và không có residual camera.
 - Sequence 05 chưa có dữ liệu holdout trong workspace, nên chưa có kết quả để báo cáo.
 
