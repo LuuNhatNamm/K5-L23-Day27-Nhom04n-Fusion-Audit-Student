@@ -1,13 +1,15 @@
 seq,frame,track_id,cam,reviewer,reason,finding
-sequence_03,6,2,cam01,P3,Kiểm yaw_flip ID 2,Ảnh không phân biệt được đầu xe. Nhãn CVAT đổi từ -180° sang 0° tại f6 và về -180° tại f10. Chưa xác định hướng thật.
-sequence_03,6,7,cam03,P3,"Camera hiển thị cùng frame 6, dùng đối chiếu moving_only","Không xác định ID bằng màu. Đo từ script cho ID 7 lệch 2,33 px. Trung vị chạy 2,47 px và đỗ 2,83 px."
-sequence_03,6,7,cam05,P3,Kiểm moving_only với ID 7 và ID 3,"Ảnh thu nhỏ khó phân biệt ID. Script đo ID 7 lệch 9,69 px và ID 3 lệch 1,24 px. Chênh trung vị hai nhóm 6,28 px, nghi lệch đồng bộ."
+sequence_03,6,2,cam01,P3,"Kiểm yaw_flip ID 2 (ảnh chụp đã gửi AI, P3 tự đối chiếu)","yaw_flip đúng. ID 2 có tốc độ 0,48 m/s. Nhãn từ −180° ở F5 sang 0° tại F6–9 rồi về −180° ở F10. Hai bước 180° vượt 120°. Ảnh đơn lẻ không cho biết hướng đầu xe thật."
+sequence_03,6,7,cam03,P3,"Camera hiển thị cùng frame 6, dùng đối chiếu moving_only (ảnh chụp đã gửi AI, P3 tự đối chiếu)","Không xác định ID bằng màu. Đo từ script cho ID 7 lệch 2,33 px. Trung vị chạy 2,47 px và đỗ 2,83 px."
+sequence_03,6,7,cam05,P3,"Kiểm moving_only với ID 7 và ID 3 (ảnh chụp đã gửi AI, P3 tự đối chiếu)","moving_only đúng. F6 ID 7 lệch 9,69 px, ID 3 lệch 1,24 px. Trung vị 3 xe chạy và 5 xe đỗ là 9,69 và 3,41 px. Chênh 6,28 px. F0–9 có 10/10 frame vượt 6 px, trung vị chênh 9,67 px. Cần timestamp để chốt nguyên nhân."
 sequence_01,7,4,cam03,P1,Trước calib_step,"Hai hình chiếu khớp xe. Độ lệch tâm ID 4 là 1,19 px."
 sequence_01,8,4,cam03,P1,Kiểm mốc calib_step,"Xe đỗ và xe chạy cùng lệch trái. Độ lệch tâm ID 4 là 18,97 px, ID 8 là 18,30 px."
 sequence_01,19,4,cam03,P1,Kiểm cuối đoạn calib_step,"Cả hai vẫn lệch trái. Độ lệch tâm ID 4 là 18,56 px và ID 7 là 22,45 px."
 sequence_01,9,3,cam01,P1,Trước size_drift,"Hộp vừa thân xe. Chiều dài 4,35 m."
 sequence_01,10,3,cam01,P1,Kiểm size_drift,"Hộp dài thừa. Chiều dài tăng 25% lên 5,44 m."
-sequence_03,11,4,cam01,P3,"Kiểm implied_speed ID 4 và 6 trên ảnh gốc","Hai khối xanh bị che một phần. Nhãn ID 4 ở x=23,03 m, ID 6 ở x=31,54 m."
-sequence_03,12,6,cam01,P3,"Kiểm implied_speed ID 4 và 6 trên ảnh gốc","Hai khối vẫn gần vị trí cũ. Nhãn ID 6 ở x=23,09 m, ID 4 ở x=31,48 m. Kích thước cũng đổi theo vị trí, nghi đổi ID."
-sequence_04,5,5,cam01,P3,"size_plausible F0–19, kiểm chiều dài Car","F5 vùng chiếu chồng xe khác, khó tách loại xe. Hộp 9,50 m và thử 5,00 m cùng chứa 375 điểm sau lọc nền. Số điểm giữ nguyên ở 20/20 frame. Nghi hộp dài thừa."
-sequence_04,5,90,cam05,P3,"no_support F4–11, kiểm che khuất ở khoảng 24 m","F5 vùng giữa hình chiếu trống, hai rìa chồng xe khác. Không có điểm sau lọc nền trong 8/8 frame. Nghi hộp ma, cần P4 đối chiếu."
+sequence_03,11,4,cam01,P3,"Kiểm implied_speed ID 4 và 6 trên ảnh gốc (AI đã đọc ảnh gốc, P3 xem lại)","implied_speed ID 4 đúng. F11 xe gần ID 4 ở X=23,030 m, dài 4,416 m. Xe xa ID 6 ở X=31,536 m, dài 4,478 m. Đến F12 ID 4 nhảy 8,45 m trong 0,1 s (84,46 m/s > 50 m/s). Ghép ID 4 F11 với ID 6 F12 chỉ lệch 0,099 m."
+sequence_03,12,6,cam01,P3,"Kiểm implied_speed ID 4 và 6 trên ảnh gốc (AI đã đọc ảnh gốc, P3 xem lại)","implied_speed ID 6 đúng. F12 xe gần ID 6 ở X=23,092 m, xe xa ID 4 ở X=31,476 m. ID 6 đạt 84,44 m/s > 50 m/s. Ghép ID 6 F11 với ID 4 F12 lệch 0,061 m. Chiều dài theo vị trí giữ nguyên, hai cờ cùng chỉ ra một lần đổi ID."
+sequence_04,5,5,cam01,P3,"size_plausible F0–19, kiểm chiều dài Car (AI đã đọc ảnh gốc, P3 xem lại)","F5 vùng chiếu chồng xe khác, khó tách loại xe. Hộp 9,50 m và thử 5,00 m cùng chứa 375 điểm sau lọc nền. Số điểm giữ nguyên ở 20/20 frame. Nghi hộp dài thừa."
+sequence_04,5,90,cam05,P3,"no_support F4–11, kiểm che khuất ở khoảng 24 m (AI đã đọc ảnh gốc, P3 xem lại)","F5 vùng giữa hình chiếu trống, hai rìa chồng xe khác. Không có điểm sau lọc nền trong 8/8 frame. Nghi hộp ma, cần P4 đối chiếu."
+sequence_04,10,5,cam01,P4,Xác nhận size_plausible bằng ảnh gốc và phép chiếu cục bộ; CVAT lỗi WebGL,"Cuboid dài 9.50 m, vượt khoảng Car 3–6 m; hình chiếu dài hơn detection/thân xe. Cờ đúng; chưa xác nhận trực tiếp trong CVAT."
+sequence_04,7,90,cam01,P4,Xác nhận no_support bằng ảnh chiếu và point cloud gốc; CVAT lỗi WebGL,0 điểm trong cuboid ở F4–F11; hình chiếu F7 lệch tâm detection gần nhất 158 px. Cờ đúng; chưa xác nhận trực tiếp trong CVAT.
