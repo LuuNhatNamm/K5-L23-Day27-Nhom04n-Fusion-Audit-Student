@@ -1,0 +1,4 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_05,cam01,F12,chua_kiem,0,0,,Hold,"Cờ calib_step ở F12–19 có giá trị 0,75°. So hình chiếu xe đỗ và xe chạy tại F11, F12 và F19. Chỉ mở lại khi đã loại trừ lệch ngoại chuẩn hoặc đã sửa và kiểm lại cả hai nhóm xe."
+sequence_05,cam03,,chua_kiem,0,0,,Hold,"Không có cờ riêng cho cam03. Đối chiếu track 3 và 8 ở F14–15 nếu thấy rõ cả hai xe. Mở lại khi đã xác minh ID và tâm hộp liên tục hoặc đã sửa nhãn 3D và kiểm lại hình chiếu."
+sequence_05,cam05,,chua_kiem,0,0,,Hold,"Không có cờ riêng cho cam05. Dùng góc này để đối chiếu nếu xe bị che ở cam03 tại F14–15. Mở lại khi đã xác minh nhãn 3D của track 3 và 8 và kiểm tra hình chiếu trên cam05. Không đếm lại hai cờ tốc độ."
