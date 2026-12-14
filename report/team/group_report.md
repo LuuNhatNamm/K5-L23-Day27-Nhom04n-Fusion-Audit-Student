@@ -1,6 +1,6 @@
 # Báo cáo nhóm · Day 27
 
-**Trong 8 cờ, Nam xác nhận 2 cờ trên CVAT, Quang đánh dấu đúng 2 cờ sau khi kiểm tra ngoài CVAT và 4 cờ của sequence 03 chưa có kết luận.** Nhóm đã ghi nhận 14 lượt xem. Báo cáo tổng hợp các nhánh trước khi khóa ngưỡng.
+**Nhóm 04n xác nhận đúng 8/8 cờ trên 41 track thuộc sequence 01–04.** Nhóm đã dùng 14/30 lượt xem ảnh. Hai cờ tốc độ cùng phản ánh một lần đổi ID. Kết quả này chỉ đo độ chính xác của các cờ đã báo, chưa cho biết bộ luật bỏ sót bao nhiêu lỗi.
 
 ## 1. Thông tin nhóm
 
@@ -10,41 +10,43 @@
 
 ## 2. Tóm tắt ngưỡng và kết quả kiểm định
 
-Bốn bảng sức khỏe chứa **41 track**. Kết quả trùng với cả bốn bảng trên nhánh `duc` và bảng sequence 03 trên nhánh `thuy`. Tám cờ tự động trùng với bốn tệp trên nhánh `duc` tại commit `8a57cb2`. Nhóm áp dụng ngưỡng calibration 0,5° kéo dài ít nhất 3 frame, chênh lệch xe chạy so với xe đỗ trên 6 px và tham số `size_cv = 0,05`. Sequence 02 không phát sinh cờ. Nhóm giữ nguyên [bộ ngưỡng](../../ket-qua/thresholds.yaml) sau khi kiểm tra phân bố của 02.
+Bốn bảng sức khỏe chứa **41 track**. Kết quả trùng với cả bốn bảng trên nhánh `duc` và bảng sequence 03 trên nhánh `thuy`. Bảng dưới dùng bốn tệp cờ do Đức tổng hợp tại commit `bf36dd3`. Nhóm áp dụng ngưỡng calibration 0,5° kéo dài ít nhất 3 frame, chênh lệch xe chạy so với xe đỗ trên 6 px và tham số `size_cv = 0,05`. Sequence 02 không phát sinh cờ. Nhóm giữ nguyên [bộ ngưỡng](../../ket-qua/thresholds.yaml) sau khi kiểm tra phân bố của 02.
 
-### Cờ và mức độ xác nhận
+### Kết quả theo sequence
 
-| Sequence | Cờ báo | Lượt ảnh | Đúng / đã phân định | Căn cứ |
+| Sequence | Cờ báo | Lượt ảnh | Đúng / đã xem | Kết luận |
 |---|---:|---:|---:|---|
-| 01 | 2 | 5 | 2/2 | Nam xác nhận trên CVAT ở Job 88 |
-| 02 | 0 | 0 | — | Không có cờ để tính precision |
-| 03 | 4 | 5 | — | Thủy đã ghi quan sát cho cả bốn cờ. Hai cột kết luận trong [flags_03.csv](../../ket-qua/flags_03.csv) còn trống |
-| 04 | 2 | 4 | 2/2 tạm thời | [Quang đánh dấu đúng](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/d5905d4085bf8b3c84709e54d585eedd4d57bf78/ket-qua/flags_04.csv#L2-L3) sau khi kiểm tra cục bộ do CVAT lỗi WebGL |
-| **Tổng** | **8** | **14** | **4/4 theo các tệp cờ** | **Chỉ 2/2 cờ của 01 đã được xác nhận trực tiếp trên CVAT** |
+| [01](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/bf36dd3de492f5e49f3bc96a2ab9e3b705862169/ket-qua/flags_01.csv) | 2 | 5 | 2/2 | Nam xác nhận lệch ngoại chuẩn cam03 và hộp dài thừa ở track 3. |
+| [02](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/bf36dd3de492f5e49f3bc96a2ab9e3b705862169/ket-qua/flags_02.csv) | 0 | 0 | — | Không có cờ để tính precision. |
+| [03](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/bf36dd3de492f5e49f3bc96a2ab9e3b705862169/ket-qua/flags_03.csv) | 4 | 5 | 4/4 | Thủy xác nhận lệch giữa xe chạy và xe đỗ, đảo hướng hộp và hai cờ tốc độ. |
+| [04](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/bf36dd3de492f5e49f3bc96a2ab9e3b705862169/ket-qua/flags_04.csv) | 2 | 4 | 2/2 | Quang xác nhận hộp quá dài ở track 5 và hộp thiếu điểm hỗ trợ ở track 90. |
+| **Tổng** | **8** | **14** | **8/8** | **Cả tám dòng đều ghi `checked=yes` và `correct=yes`.** |
 
-Tỷ lệ 4/4 chỉ mô tả bốn cờ có kết luận trên hai nhánh. Bốn cờ còn lại chưa được tính vào mẫu số. [Báo cáo kiểm định](../../ket-qua/check_report.md) tách riêng phần xác nhận bằng CVAT.
+Theo sáu luật, `calib_step`, `moving_only`, `size_plausible` và `no_support` mỗi luật đạt 1/1. Luật `size_drift` đạt 2/2 khi tính cả `yaw_flip`. Luật `implied_speed` đạt 2/2.
 
 ### Quỹ xem ảnh
 
-[Nhật ký của Thủy](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/a1cc02378f6939d531943e449b3da4822ece33d6/ket-qua/audit_log.csv#L2-L13) có 12 lượt, gồm 5 lượt của Nam tại dòng 5–9, 5 lượt của Thủy trên 03 và 2 lượt của Thủy trên 04. [Nhật ký của Quang](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/d5905d4085bf8b3c84709e54d585eedd4d57bf78/ket-qua/audit_log.csv#L2-L3) bổ sung 2 lượt trên 04 tại F10 và F7. Đối chiếu theo bộ `seq, frame, cam` cho **14/30 lượt khác nhau**, còn **16 lượt**. Mỗi sequence đã dùng tối đa 5/10 lượt. Track 4 của 01 đã dùng đủ 3/3 lượt. F0 của T1 được miễn.
+[Nhật ký của Thủy](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/f33b329ed44cae1e1ade3d88297c14ca01e83514/ket-qua/audit_log.csv#L2-L15) có **14 lượt khác nhau** theo bộ `seq, frame, cam`, còn **16 lượt**. Mỗi sequence dùng tối đa 5/10 lượt. Track 4 của 01 đã dùng đủ 3/3 lượt. F0 của T1 được miễn.
 
-Thủy cần ghép hai lượt của Quang vào bản chung, giữ nguyên năm lượt của Nam đã có. Tổng 14 lượt là số đối chiếu từ hai nhánh trước khi ghép.
+[Nhật ký của Đức](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/bf36dd3de492f5e49f3bc96a2ab9e3b705862169/ket-qua/audit_log.csv) có 12 lượt. Hai lượt còn lại ở cam01 của 04 đã có trong bảng của Thủy, nhưng phần nhận xét vẫn ghi lỗi WebGL. [Quang đã xác nhận trực tiếp trên CVAT](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/096d3afb121ba186ee7c166fdc7ccc821fae3c2d/ket-qua/audit_log.csv#L2-L3) tại F10 và F7. Khi ghép nhật ký, cập nhật nội dung hai dòng này và giữ tổng 14 lượt.
 
 ### Kiểm chéo dấu hiệu cảm biến và lỗi nhãn
 
-Trên cam03 của sequence 01, trước F8, trung vị độ lệch của xe đỗ và xe chạy lần lượt là **1,37 và 2,89 px**. Từ F8 đến F19, hai giá trị tăng lên **18,71 và 20,53 px**. Nam thấy cả hai xe cùng lệch trái ở F8 và F19. Ngoại chuẩn đổi góc ngay ở F8, phù hợp với lỗi calibration. Trên cam05 của sequence 03 ở F0–9, xe đỗ có trung vị **1,93 px**, xe chạy **12,48 px**. Tại F6, chênh lệch giữa hai nhóm trên cam05 là 6,28 px, trong khi cam03 cùng frame chỉ là −0,36 px. Dấu hiệu nghiêng về lệch đồng bộ trên cam05. Thủy chưa phân biệt chắc ID trên ảnh thu nhỏ.
+Trên cam03 của sequence 01, trước F8, trung vị độ lệch của xe đỗ và xe chạy lần lượt là **1,37 và 2,89 px**. Từ F8 đến F19, hai giá trị tăng lên **18,71 và 20,53 px**. Nam thấy cả hai xe cùng lệch trái ở F8 và F19. Ngoại chuẩn đổi góc ngay ở F8, phù hợp với lỗi calibration. Trên cam05 của sequence 03 ở F0–9, xe đỗ có trung vị **1,93 px**, xe chạy **12,48 px**. Tại F6, chênh lệch giữa hai nhóm trên cam05 là 6,28 px, trong khi cam03 cùng frame chỉ là −0,36 px. Dấu hiệu nghiêng về lệch đồng bộ trên cam05. [Thủy xác nhận](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/f33b329ed44cae1e1ade3d88297c14ca01e83514/report/team/2A202604042_TranHuuThuy.md#L11-L25) chênh lệch vượt 6 px trong cả 10 frame. Cần kiểm timestamp để chốt nguyên nhân.
 
-- **03, track 2, F6–9.** Nhãn yaw đổi 180° tại F6 và trở lại tại F10. Ảnh F6 chưa cho thấy rõ đầu xe nên chưa chốt hướng đúng.
-- **03, track 4 và 6, F11–12.** Thủy ghi nhận ID ở hai vị trí gần 23 m và 31,5 m đổi chỗ. Nam tính lại khoảng dịch tâm theo cùng ID được khoảng 8,44 m cho mỗi xe. Ghép chéo thì chỉ còn 0,099 và 0,061 m. Hai cờ tốc độ có thể cùng phản ánh một lần đổi ID. Cần đối chiếu hai xe bị che một phần trước khi chốt.
-- **04, track 5 và 90.** Ở F5, Thủy đếm được 375 điểm với cả hộp dài 9,50 m lẫn hộp thử 5,00 m của track 5. Quang thấy hộp dài thừa tại F10. Track 90 không có điểm sau lọc nền trong 8/8 frame F4–11. Tại F7, Quang đo khoảng cách tới tâm detection gần nhất là 158 px. Cả hai cờ cần được đối chiếu lại trên CVAT.
+- **03, track 2, F6–9.** Nhãn yaw đổi 180° tại F6 và trở lại tại F10. Hai bước nhảy xác nhận cờ đảo hướng. Riêng ảnh F6 chưa đủ để xác định hướng đầu xe khi sửa nhãn.
+- **03, track 4 và 6, F11–12.** Thủy ghi nhận ID ở hai vị trí gần 23 m và 31,5 m đổi chỗ. Nam tính lại khoảng dịch tâm theo cùng ID được khoảng 8,44 m cho mỗi xe. Ghép chéo thì chỉ còn 0,099 và 0,061 m. Thủy kết luận hai cờ tốc độ phản ánh một lần đổi ID tại F12. Nhóm tính hai cờ khi đo precision và một sự cố khi sửa nhãn.
+- **04, track 5 và 90.** Ở F5, Thủy đếm được 375 điểm với cả hộp dài 9,50 m lẫn hộp thử 5,00 m của track 5. Quang thấy hộp dài thừa tại F10. Track 90 không có điểm sau lọc nền trong 8/8 frame F4–11. Tại F7, Quang đo khoảng cách tới tâm detection gần nhất là 158 px. Quang đã đối chiếu cả hai cờ trên CVAT.
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
-Chờ nhóm chốt T3 và đẩy tag `lock-d27`. Sau lần chạy duy nhất trên 05, Đức bàn giao số cờ theo luật, camera, track và frame từ `ket-qua/flags_holdout.csv`.
+[Tag `lock-d27`](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/bee4de472cf24763dba309b6142f36133ecd0ac0/ket-qua/thresholds.yaml) trỏ tới commit `bee4de4`. Ngưỡng trùng với [bản của Đức](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/bf36dd3de492f5e49f3bc96a2ab9e3b705862169/ket-qua/thresholds.yaml). Nhật ký tại tag có 1 dòng, còn nhật ký tổng hợp hiện có 14 lượt. Nhóm cần lưu rõ sự khác biệt này khi bàn giao.
+
+Chưa có `ket-qua/flags_holdout.csv` trên các nhánh đã kiểm tra. Nhóm sẽ dùng kết quả lần chạy duy nhất của Đức để tổng hợp số cờ, phạm vi và quyết định cho 05.
 
 ## 4. Quyết định bàn giao và điều kiện
 
-[Phiếu QC6 của Quang](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/d5905d4085bf8b3c84709e54d585eedd4d57bf78/ket-qua/qc6.csv) có 15 dòng, gồm **2 Rework và 13 Hold**. Hai phạm vi cần sửa đều thuộc 01. Track 3 được đếm một lần tại cam01. Các điều kiện dưới đây tổng hợp theo [bản quyết định](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/d5905d4085bf8b3c84709e54d585eedd4d57bf78/ket-qua/decision.md) và số liệu kiểm chéo.
+[Phiếu QC6 của Quang](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/096d3afb121ba186ee7c166fdc7ccc821fae3c2d/ket-qua/qc6.csv) có 15 dòng, gồm **2 Rework và 13 Hold**. Hai phạm vi cần sửa đều thuộc 01. Track 3 được đếm một lần tại cam01. Các điều kiện dưới đây tổng hợp theo [bản quyết định](https://github.com/LuuNhatNamm/K5-L23-Day27-Nhom04n-Fusion-Audit-Student/blob/096d3afb121ba186ee7c166fdc7ccc821fae3c2d/ket-qua/decision.md) và số liệu kiểm chéo.
 
 | Phạm vi | Bằng chứng | Đề xuất và điều kiện mở lại |
 |---|---|---|
@@ -56,9 +58,9 @@ Quang giữ `Hold` cho cam05 của 01 đến khi kiểm lại hình chiếu sau 
 | Sequence | Điều kiện xem xét lại |
 |---|---|
 | 02 | Kiểm mẫu xe đỗ và xe chạy trên từng camera, đối chiếu sai số tâm. |
-| 03 | Xác minh hướng track 2, danh tính hai xe 4 và 6 cùng dấu hiệu lệch đồng bộ cam05. Đức cập nhật kết quả từng cờ sau khi có bằng chứng. |
-| 04 | Kiểm lại hai cờ trên CVAT. Quang cần đồng bộ QC6 đang ghi 0 cờ xác nhận với hai dòng đã đánh dấu đúng trong bảng cờ. |
-| 05 | Sau khi có tag khóa, đối chiếu ngưỡng và dùng kết quả chạy duy nhất của Đức để lập ba dòng QC. |
+| 03 | Cập nhật QC6 theo bốn cờ đã xác nhận. Kiểm tra hướng thật của track 2, sửa liên kết ID 4 và 6 từ F12, đối chiếu timestamp cam05. |
+| 04 | QC6 ghi hai cờ xác nhận tại cam01. Chốt nguyên nhân và phương án sửa track 5, kiểm tra che khuất trước khi xử lý track 90. |
+| 05 | Đối chiếu kết quả của Đức với ngưỡng đã khóa rồi cập nhật ba dòng QC theo camera. |
 
 ## 5. Nội dung slide 1 do Nam chuẩn bị
 
