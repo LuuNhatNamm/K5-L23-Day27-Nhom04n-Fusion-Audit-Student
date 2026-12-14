@@ -1,0 +1,3 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_04,10,5,cam01,P4,"Xác nhận size_plausible bằng ảnh gốc và phép chiếu cục bộ; CVAT lỗi WebGL","Cuboid dài 9.50 m, vượt khoảng Car 3–6 m; hình chiếu dài hơn detection/thân xe. Cờ đúng; chưa xác nhận trực tiếp trong CVAT."
+sequence_04,7,90,cam01,P4,"Xác nhận no_support bằng ảnh chiếu và point cloud gốc; CVAT lỗi WebGL","0 điểm trong cuboid ở F4–F11; hình chiếu F7 lệch tâm detection gần nhất 158 px. Cờ đúng; chưa xác nhận trực tiếp trong CVAT."
