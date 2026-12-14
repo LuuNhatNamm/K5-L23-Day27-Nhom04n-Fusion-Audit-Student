@@ -10,7 +10,7 @@
 
 ## 2. Tóm tắt ngưỡng và kết quả kiểm định
 
-Bốn bảng sức khỏe chứa **41 track**. Kết quả trùng với cả bốn bảng trên nhánh `duc` và bảng sequence 03 trên nhánh `thuy`. Bảng dưới dùng bốn tệp cờ do Đức tổng hợp tại commit `695d5b4`. Nhóm áp dụng ngưỡng calibration 0,5° kéo dài ít nhất 3 frame, chênh lệch xe chạy so với xe đỗ trên 6 px và tham số `size_cv = 0,05`. Sequence 02 không phát sinh cờ. Nhóm giữ nguyên [bộ ngưỡng](../../ket-qua/thresholds.yaml) sau khi kiểm tra phân bố của 02.
+Bốn bảng sức khỏe chứa **41 track**. Nhóm dùng ngưỡng tốc độ trung vị **1 m/s** để phân biệt xe đỗ và xe chạy trước khi so sánh độ lệch hình chiếu. Luật `moving_only` báo cờ khi độ lệch trung vị của xe chạy cao hơn xe đỗ trên 6 px trong ít nhất 3 frame liên tiếp. Các ngưỡng khác gồm 0,5° cho calibration và `size_cv = 0,05` cho biến động kích thước. Sequence 02 không phát sinh cờ. Nhóm giữ nguyên [bộ ngưỡng](../../ket-qua/thresholds.yaml) sau khi kiểm tra phân bố của 02. Bảng dưới dùng bốn tệp cờ do Đức tổng hợp tại commit `695d5b4`.
 
 ### Kết quả theo sequence
 
@@ -92,8 +92,15 @@ QC6 ghi nhận **8 cờ đúng, 0 cờ sai**. Sequence 02 không phát sinh cờ
 - **04 · cả ba camera.** Quang xác nhận hai cờ trên cam01. Chốt nguyên nhân và cách sửa hộp dài 9,50 m của track 5. Với track 90, dùng cam03 để đối chiếu và kiểm tra che khuất trên cam05 trước khi kết luận hộp ma.
 - **05 · cả ba camera.** QC6 đã ghi mốc báo cờ F12 trên cam01. So xe đỗ với xe chạy ở F11, F12 và F19. Dùng cam03 để kiểm tra ID và tâm hộp của track 3 và 8 ở F14–15, chuyển sang cam05 nếu bị che. Giữ `sync_signature=chua_kiem` và để trống nguyên nhân gốc cho đến khi đủ bằng chứng.
 
-## 5. Nội dung slide 1 do Nam chuẩn bị
+## 5. Slide 1 · Mốc 1 m/s tách hai nhóm xe trong 41 track
 
-**Vì sao chọn `size_cv = 0,05`.** Trong 41 track, 40 track có CV kích thước ≤ 0,0210. Track 3 của sequence 01 có CV 0,1111. Luật so kích thước từng frame với trung vị 3 quan sát đầu và báo cờ khi tỷ lệ lệch vượt 10%. Ở frame 10, cuboid của track 3 dài thêm 25%. [Ngưỡng](../../ket-qua/thresholds.yaml) · [Số đo track](../../ket-qua/track_health_01.csv) · [Cờ sequence 01](../../ket-qua/flags_01.csv)
+Nam đối chiếu cột `speed_ms` trong bốn bảng sức khỏe. Với [ngưỡng đã khóa `moving_speed_ms = 1.0`](../../ket-qua/thresholds.yaml#L6), nhóm xếp một track vào nhóm xe chạy khi tốc độ trung vị của track đó vượt 1 m/s.
 
-Nếu nới ngưỡng báo lên 30%, nhóm sẽ bỏ sót lỗi này. [Báo cáo của Nam và ba câu Exit ticket](2A202603243_LuuNhatNam.md)
+| Nhóm xe | Số track | Tốc độ trung vị quan sát được |
+|---|---:|---:|
+| Xe đỗ | 25 | ≤ 0,75 m/s |
+| Xe chạy | 16 | ≥ 6,77 m/s |
+
+Không có track nào nằm giữa 0,75 và 6,77 m/s. Mốc 1 m/s nằm trong khoảng trống này và giúp tránh xếp xe đỗ vào nhóm xe chạy khi tâm hộp dao động nhẹ. Nếu đặt ngưỡng quá cao, xe chạy chậm có thể bị xếp vào nhóm xe đỗ. Khi đó, độ lệch hình chiếu của nhóm xe đỗ có thể tăng, khiến nhóm khó phát hiện lệch đồng bộ thời gian.
+
+Đối chiếu [slide 1](../../ket-qua/present.pdf#page=1) với số liệu của [01](../../ket-qua/track_health_01.csv), [02](../../ket-qua/track_health_02.csv), [03](../../ket-qua/track_health_03.csv) và [04](../../ket-qua/track_health_04.csv). Phần phân tích kích thước hộp và ba câu Exit ticket nằm trong [báo cáo cá nhân của Nam](2A202603243_LuuNhatNam.md).
