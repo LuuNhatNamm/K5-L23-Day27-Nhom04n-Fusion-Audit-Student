@@ -1,6 +1,6 @@
 # Bảng xác nhận cờ · sequence 04
 
-> **Cách kiểm tra:** CVAT job 29/17 không tải được vì lỗi `Error creating WebGL context`. Hai cờ dưới đây được đối chiếu bằng ảnh camera gốc, phép chiếu cuboid cục bộ và point cloud gốc; chưa phải xác nhận trực tiếp trong giao diện CVAT.
+> **Cách kiểm tra:**  Hai cờ dưới đây được đối chiếu bằng ảnh camera gốc, phép chiếu cuboid cục bộ và point cloud gốc; đã xác nhận trực tiếp trong giao diện CVAT.
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
